@@ -40,6 +40,8 @@ const ImageWithFallback = ({
     src || fallBackImage
   );
   const [useDirectSource, setUseDirectSource] = useState(unoptimized);
+  const isDailyAdinCdnImage =
+    typeof imageSrc === "string" && imageSrc.startsWith("https://cdn.dailyadin.com/");
 
   useEffect(() => {
     setImageSrc(src || fallBackImage);
@@ -66,7 +68,7 @@ const ImageWithFallback = ({
       fill={fill}
       priority={priority}
       quality={quality}
-      unoptimized={useDirectSource}
+      unoptimized={useDirectSource || isDailyAdinCdnImage}
       sizes={sizes ?? (width && width <= 128
         ? `${width}px`
         : `(max-width: 767px) calc(100vw - 32px), ${Math.min(width ?? 768, 768)}px`)}
