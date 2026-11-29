@@ -112,6 +112,7 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
             alt="The Daily Adin Logo"
             className="object-contain"
             priority={true}
+            unoptimized
           />
         </Link>
 
@@ -128,6 +129,8 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
             width={500}
             height={150}
             alt="North South Group"
+            unoptimized
+            priority
             className="masthead-logo-motion masthead-logo-motion-delayed h-auto w-full max-w-[360px] object-contain"
           />
           </Link>
@@ -136,7 +139,7 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
 
         {/* Titanic Bay previously appeared as a bare image on mobile. */}
         <Link href="https://www.titanicbay.com/" target="_blank" rel="noopener noreferrer" className="flex min-w-0 items-center gap-2 border border-slate-200 bg-white px-2 py-1 hover:border-teal-600 md:hidden print:hidden" aria-label="Titanic Bay Hotel & Resort">
-          <ImageWithFallback src={topbarLogo} alt="Titanic Bay" width={120} height={50} className="masthead-titanic-spin h-auto w-[90px] sm:w-[120px] object-contain" />
+          <ImageWithFallback src={topbarLogo} alt="Titanic Bay" width={120} height={50} unoptimized priority className="masthead-titanic-spin h-auto w-[90px] sm:w-[120px] object-contain" />
           <span className="hidden border-l border-slate-200 pl-2 text-sm font-semibold text-teal-900 sm:block">হোটেল ও রিসোর্ট</span>
         </Link>
 
@@ -171,7 +174,7 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
           {/* The previous desktop card gave most of its width to the text. */}
           <Link href="https://www.titanicbay.com/" target="_blank" rel="noopener noreferrer" className="group grid min-h-[170px] w-[380px] grid-cols-[150px_minmax(0,1fr)] items-center gap-3 border border-slate-200 border-t-2 border-t-teal-800 bg-[#f8faf9] px-3 py-3 hover:border-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700 motion-safe:transition-shadow hover:shadow-sm xl:w-[460px] xl:grid-cols-[192px_minmax(0,1fr)] xl:gap-4 xl:px-4">
             <span className="grid min-h-[128px] place-items-center overflow-hidden bg-white">
-              <ImageWithFallback src={topbarLogo} alt="Titanic Bay" width={192} height={82} sizes="(min-width: 1280px) 192px, 150px" className="masthead-titanic-spin h-auto w-full object-contain" />
+              <ImageWithFallback src={topbarLogo} alt="Titanic Bay" width={192} height={82} sizes="(min-width: 1280px) 192px, 150px" unoptimized priority className="masthead-titanic-spin h-auto w-full object-contain" />
             </span>
             <span className="border-l border-slate-200 pl-3 xl:pl-4">
               <span className="block text-lg font-bold leading-snug text-slate-900 xl:text-xl">হোটেল ও রিসোর্টে মালিকানার সুযোগ</span>

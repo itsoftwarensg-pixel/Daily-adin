@@ -15,6 +15,7 @@ interface ImageWithFallbackProps {
   priority?: boolean;
   sizes?: string;
   quality?: number;
+  unoptimized?: boolean;
   onError?: (e: any) => void;
   onClick?: (e: any) => void;
 }
@@ -30,6 +31,7 @@ const ImageWithFallback = ({
   priority = false,
   sizes,
   quality = 65,
+  unoptimized = false,
   onError,
   onClick,
 }: ImageWithFallbackProps) => {
@@ -37,16 +39,22 @@ const ImageWithFallback = ({
   const [imageSrc, setImageSrc] = useState<string | StaticImageData>(
     src || fallBackImage
   );
+  const [useDirectSource, setUseDirectSource] = useState(unoptimized);
 
   useEffect(() => {
     setImageSrc(src || fallBackImage);
-  }, [src, fallBackImage]);
+    setUseDirectSource(unoptimized);
+  }, [src, fallBackImage, unoptimized]);
 
   const handleError = (e: any) => {
     if (onError) {
       onError(e);
     }
-    setImageSrc(fallBackImage);
+    if (!useDirectSource && src) {
+      setUseDirectSource(true);
+      return;
+    }
+    if (imageSrc !== fallBackImage) setImageSrc(fallBackImage);
   };
 
   return (
@@ -58,6 +66,7 @@ const ImageWithFallback = ({
       fill={fill}
       priority={priority}
       quality={quality}
+      unoptimized={useDirectSource}
       sizes={sizes ?? (width && width <= 128
         ? `${width}px`
         : `(max-width: 767px) calc(100vw - 32px), ${Math.min(width ?? 768, 768)}px`)}
