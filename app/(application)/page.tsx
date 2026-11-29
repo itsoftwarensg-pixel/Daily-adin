@@ -35,8 +35,7 @@ export async function generateMetadata() {
   };
 }
 
-// Editorial changes should be fetched on each homepage request.
-export const dynamic = "force-dynamic";
+export const revalidate = 15;
 
 const RootHomePage = async () => {
   const [homeData, divisionList] = await Promise.all([

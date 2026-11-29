@@ -20,7 +20,8 @@ export const getHomePageDataAction = async (include?: string) => {
   const apiResponse = await apiRequest({
     url: APIEndpoint.home.getData(include),
     method: "GET",
-    cache: "no-store",
+    revalidate: 15,
+    tags: ["news:home"],
   });
 
   return apiResponse.data || null;
