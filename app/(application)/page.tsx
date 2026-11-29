@@ -35,8 +35,8 @@ export async function generateMetadata() {
   };
 }
 
-// Public news data is refreshed in the background every 30 seconds.
-export const revalidate = 30;
+// Editorial changes should be fetched on each homepage request.
+export const dynamic = "force-dynamic";
 
 const RootHomePage = async () => {
   const [homeData, divisionList] = await Promise.all([

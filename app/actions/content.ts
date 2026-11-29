@@ -67,7 +67,7 @@ export const searchContentsAction = async (
 export const getContentByIdAction = cache(async (id: number, include?: string) => {
   try {
     const apiResponse = await apiRequest({
-      url: APIEndpoint.content.getById(id, include),
+      url: `${APIEndpoint.content.getById(id, include)}&count_view=0`,
       method: "GET",
       tags: [`news:article:${id}`],
     });

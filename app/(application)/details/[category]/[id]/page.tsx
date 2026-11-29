@@ -5,6 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import { ArticleSchema, BreadcrumbSchema } from "@/lib/components/seo/schemas";
 import { stripHtmlToPlainText } from "@/lib/utils/helpers";
 import { SITE_CONFIG } from "@/lib/config/site-config";
+import RecordView from "@/lib/components/common/record-view";
 
 // Article pages are public and change only when editors update an article.
 // ISR avoids rendering the same article on every reader click while keeping
@@ -97,6 +98,7 @@ const Page = async ({ params }: Params) => {
 
   return (
     <>
+      <RecordView id={id} />
       <BreadcrumbSchema
         items={[
           { name: "Home", item: "/" },
