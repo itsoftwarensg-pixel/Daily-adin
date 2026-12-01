@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Auto ads can overflow the body after load. Clip only the horizontal axis
+   without creating a scroll container for sticky navigation. */
+html,
+body {
+  overflow-x: clip;
+}
+
 /* =========================
    Number Input Styling
    ========================= */

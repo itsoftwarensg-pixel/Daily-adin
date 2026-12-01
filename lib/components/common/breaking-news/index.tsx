@@ -27,7 +27,8 @@ const BreakingNews = ({ contents }: Props) => {
                             {contents.map((item, index) => (
                                 <div key={index} className="flex items-center gap-2">
                                     <div className="bg-primaryRed w-2.5 h-2.5 rounded-full shrink-0" />
-                                    <Link href={`${item.full_url}`} className="hover:text-red-600">{item.heading}</Link>
+                                    {/* Previous: ticker links used Next.js' default prefetch. */}
+                                    <Link href={`${item.full_url}`} prefetch={false} className="hover:text-red-600">{item.heading}</Link>
                                 </div>
                             ))}
                         </div>

@@ -80,8 +80,8 @@ const HomeLead = ({ homeData, ramadanDays, ramadanDivisionOffsets }: Props) => {
                     <Link
                       key={index}
                       href={`${newsItem.full_url}`}
-                      // Full prefetch is limited to the main story and the first two cards.
-                      prefetch={index < 2 ? true : undefined}
+                      // Previous: prefetch={index < 2 ? true : undefined}
+                      prefetch={false}
                       className="block group overflow-hidden"
                     >
                       <div
@@ -120,8 +120,8 @@ const HomeLead = ({ homeData, ramadanDays, ramadanDivisionOffsets }: Props) => {
 
               {/* Lead news - Center */}
               <div className="order-1 md:order-2 md:col-span-3">
-                {/* Previously used the default partial prefetch for the main story. */}
-                <LeadNewsItem content={leadMainContent} prefetch />
+                {/* Previous: <LeadNewsItem content={leadMainContent} prefetch /> */}
+                <LeadNewsItem content={leadMainContent} prefetch={false} />
               </div>
             </div>
 
@@ -133,6 +133,7 @@ const HomeLead = ({ homeData, ramadanDays, ramadanDivisionOffsets }: Props) => {
                   <Link
                     href={`${newsItem.full_url}`}
                     key={index}
+                    prefetch={false}
                     className="relative block group h-full"
                   >
                     <div className={`w-full h-full bg-gray-100`}>

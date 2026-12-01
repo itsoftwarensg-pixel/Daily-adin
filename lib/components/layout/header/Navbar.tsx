@@ -89,6 +89,8 @@ const Navbar = ({ menus }: Props) => {
                   >
                     <Link
                       href={item.href ?? "#"}
+                      // Previous: visible menu links used Next.js' default prefetch.
+                      prefetch={false}
                       className="flex items-center gap-2 text-[17px] font-semibold text-black hover:text-red-500"
                     >
                       {item.text}
