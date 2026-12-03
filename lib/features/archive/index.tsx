@@ -1,17 +1,14 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import Link from "next/link";
-import Calendar from "./calendar";
+import React, { useEffect, useState } from "react";
 import { BiSearchAlt2 } from "react-icons/bi";
-import { IoIosArrowForward } from "react-icons/io";
 import { ArchiveType } from "@/lib/types/archive.types";
 import { UpazilaType } from "@/lib/types/district.page";
-import { formatDate1 } from "@/lib/utils/dateFormatter";
 import { DivisionType } from "@/lib/types/district.page";
 import { CategoryType } from "@/lib/types/category.page";
 import { DistrictType } from "@/lib/types/division.page";
 import Container from "@/lib/components/common/container";
+import Advertisement from "@/lib/components/common/advertisement";
 import { getSearchArchiveAction } from "@/app/actions/archive";
 import { getDistrictByDivisionIdAction } from "@/app/actions/division";
 import { getUpazilasByDistrictIdAction } from "@/app/actions/district";
@@ -19,279 +16,175 @@ import NewsItemArchive from "@/lib/components/common/news-elements/news-item-arc
 import NoContentFound from "@/lib/components/no-content-found";
 
 interface PropsType {
-    divisionList: DivisionType[];
-    categoryList: CategoryType[];
-    archiveSearchResult: {
-        from: number;
-        per_page: number;
-        current_page: number;
-        last_page: number;
-        to: number;
-        total: number;
-        data: ArchiveType[];
-    };
+  divisionList: DivisionType[];
+  categoryList: CategoryType[];
+  archiveSearchResult: {
+    from: number;
+    per_page: number;
+    current_page: number;
+    last_page: number;
+    to: number;
+    total: number;
+    data: ArchiveType[];
+  };
 }
 
-const ArchivePage = ({
-    divisionList,
-    categoryList,
-    archiveSearchResult,
-}: PropsType) => {
-    // Main content and pagination
-    const [contents, setContents] = useState<ArchiveType[]>(
-        archiveSearchResult.data
-    );
-    const [currentPage, setCurrentPage] = useState(
-        archiveSearchResult.current_page
-    );
-    const lastPage = archiveSearchResult.last_page;
-    const perPage = archiveSearchResult.per_page;
-    const [loading, setLoading] = useState(false);
+const ArchivePage = ({ divisionList, categoryList, archiveSearchResult }: PropsType) => {
+  const [contents, setContents] = useState<ArchiveType[]>(archiveSearchResult.data ?? []);
+  const [currentPage, setCurrentPage] = useState(archiveSearchResult.current_page ?? 1);
+  const [lastPage, setLastPage] = useState(archiveSearchResult.last_page ?? 1);
+  const [perPage, setPerPage] = useState(archiveSearchResult.per_page || 12);
+  const [loading, setLoading] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedDivision, setSelectedDivision] = useState("");
+  const [selectedDistrict, setSelectedDistrict] = useState("");
+  const [selectedUpazila, setSelectedUpazila] = useState("");
+  const [districtList, setDistrictList] = useState<DistrictType[]>([]);
+  const [upazilaList, setUpazilaList] = useState<UpazilaType[]>([]);
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
 
-    // Filters
-    const [selectedCategory, setSelectedCategory] = useState<string>("");
-    const [selectedDivision, setSelectedDivision] = useState<string>("");
-    const [selectedDistrict, setSelectedDistrict] = useState<string>("");
-    const [selectedUpazila, setSelectedUpazila] = useState<string>("");
+  useEffect(() => {
+    if (!selectedDivision) {
+      setDistrictList([]);
+      setSelectedDistrict("");
+      setUpazilaList([]);
+      setSelectedUpazila("");
+      return;
+    }
+    getDistrictByDivisionIdAction(Number(selectedDivision)).then(setDistrictList);
+    setSelectedDistrict("");
+    setUpazilaList([]);
+    setSelectedUpazila("");
+  }, [selectedDivision]);
 
-    // Dynamic dropdown lists
-    const [districtList, setDistrictList] = useState<DistrictType[]>([]);
-    const [upazilaList, setUpazilaList] = useState<UpazilaType[]>([]);
+  useEffect(() => {
+    if (!selectedDistrict) {
+      setUpazilaList([]);
+      setSelectedUpazila("");
+      return;
+    }
+    getUpazilasByDistrictIdAction(Number(selectedDistrict)).then(setUpazilaList);
+    setSelectedUpazila("");
+  }, [selectedDistrict]);
 
-    // Date filters
-    const [startDate, setStartDate] = useState<Date | null>(null);
-    const [endDate, setEndDate] = useState<Date | null>(null);
+  const search = async (page = 1, append = false) => {
+    setLoading(true);
+    try {
+      const result = await getSearchArchiveAction(
+        page,
+        perPage,
+        startDate || undefined,
+        endDate || undefined,
+        selectedCategory ? Number(selectedCategory) : undefined,
+        selectedDivision ? Number(selectedDivision) : undefined,
+        selectedDistrict ? Number(selectedDistrict) : undefined,
+        selectedUpazila ? Number(selectedUpazila) : undefined
+      );
+      setContents((previous) => append ? [...previous, ...(result?.data ?? [])] : (result?.data ?? []));
+      setCurrentPage(result?.current_page ?? page);
+      setLastPage(result?.last_page ?? page);
+      setPerPage(result?.per_page || perPage);
+    } catch (error) {
+      console.error("Error loading archives:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    /** ----------------------------- */
-    /** Effects */
-    /** ----------------------------- */
+  const reset = () => {
+    setStartDate("");
+    setEndDate("");
+    setSelectedCategory("");
+    setSelectedDivision("");
+    setSelectedDistrict("");
+    setSelectedUpazila("");
+    setDistrictList([]);
+    setUpazilaList([]);
+    setLoading(true);
+    getSearchArchiveAction(1, perPage).then((result) => {
+      setContents(result?.data ?? []);
+      setCurrentPage(result?.current_page ?? 1);
+      setLastPage(result?.last_page ?? 1);
+    }).finally(() => setLoading(false));
+  };
 
-    // Fetch districts when division changes
-    useEffect(() => {
-        if (!selectedDivision) {
-            setDistrictList([]);
-            setSelectedDistrict("");
-            setUpazilaList([]);
-            setSelectedUpazila("");
-            return;
-        }
+  const inputClass = "w-full min-w-0 rounded border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-800 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100";
 
-        const fetchDistricts = async () => {
-            const districts = await getDistrictByDivisionIdAction(
-                Number(selectedDivision)
-            );
-            setDistrictList(districts);
-            setSelectedDistrict(""); // reset district selection
-            setUpazilaList([]); // reset upazila list
-            setSelectedUpazila(""); // reset upazila selection
-        };
+  return (
+    <div className="py-6 md:py-8">
+      <Container>
+        <div className="mx-auto max-w-[1280px]">
+          <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_160px]">
+            <main className="min-w-0">
+              <h1 className="mb-6 text-3xl font-bold text-black md:text-[34px]">দৈনিক এদিন - আর্কাইভ</h1>
 
-        fetchDistricts();
-    }, [selectedDivision]);
-
-    // Fetch upazilas when district changes
-    useEffect(() => {
-        if (!selectedDistrict) {
-            setUpazilaList([]);
-            setSelectedUpazila("");
-            return;
-        }
-
-        const fetchUpazilas = async () => {
-            const upazilas = await getUpazilasByDistrictIdAction(
-                Number(selectedDistrict)
-            );
-            setUpazilaList(upazilas);
-            setSelectedUpazila(""); // reset upazila selection
-        };
-
-        fetchUpazilas();
-    }, [selectedDistrict]);
-
-    // Load more archives for pagination
-    const handleLoadMore = async () => {
-        if (loading || currentPage >= lastPage) return;
-        setLoading(true);
-
-        try {
-            const response = await getSearchArchiveAction(currentPage + 1, perPage);
-            setContents((prev) => [...prev, ...response.data]);
-            setCurrentPage(response.current_page);
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    // Reset all filters and reload page
-    const handleReset = () => {
-        window.location.reload();
-    };
-
-    // Search archives based on selected filters and dates
-    const handleSearchArchive = async () => {
-        setLoading(true);
-
-        try {
-            const response = await getSearchArchiveAction(
-                1, // always start from page 1 for a new search
-                perPage,
-                formatDate1(startDate) ?? undefined,
-                formatDate1(endDate) ?? undefined,
-                selectedCategory ? Number(selectedCategory) : undefined,
-                selectedDivision ? Number(selectedDivision) : undefined,
-                selectedDistrict ? Number(selectedDistrict) : undefined,
-                selectedUpazila ? Number(selectedUpazila) : undefined
-            );
-
-            // Update state with search results
-            setContents(response.data);
-            setCurrentPage(response.current_page);
-        } catch (error) {
-            console.error("Error searching archives:", error);
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    return (
-        <div className="my-4">
-            <Container>
-                {/* Section title */}
-                <div className="flex items-center gap-2 pb-4">
-                    <Link
-                        href="#"
-                        className="text-2xl border-l-4 border-red-500 text-red-500 font-bold flex gap-2 items-center"
-                    >
-                        <span className="pl-4">আর্কাইভ</span>
-                        <IoIosArrowForward />
-                    </Link>
+              <section aria-label="আর্কাইভ খুঁজুন" className="mb-8">
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                  <label className="sr-only" htmlFor="archive-start-date">তারিখ হতে</label>
+                  <div className="relative">
+                    <label htmlFor="archive-start-date" className={`pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 bg-white text-sm ${startDate ? "hidden" : "text-slate-600"}`}>তারিখ হতে</label>
+                    <input id="archive-start-date" type="date" value={startDate} max={endDate || undefined} onChange={(event) => setStartDate(event.target.value)} onClick={(event) => event.currentTarget.showPicker()} className={`${inputClass} cursor-pointer date-input-bangla`} aria-label="তারিখ হতে" />
+                  </div>
+                  <label className="sr-only" htmlFor="archive-end-date">তারিখ পর্যন্ত</label>
+                  <div className="relative">
+                    <label htmlFor="archive-end-date" className={`pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 bg-white text-sm ${endDate ? "hidden" : "text-slate-600"}`}>তারিখ পর্যন্ত</label>
+                    <input id="archive-end-date" type="date" value={endDate} min={startDate || undefined} onChange={(event) => setEndDate(event.target.value)} onClick={(event) => event.currentTarget.showPicker()} className={`${inputClass} cursor-pointer date-input-bangla`} aria-label="তারিখ পর্যন্ত" />
+                  </div>
+                  <label className="sr-only" htmlFor="archive-category">ক্যাটাগরি</label>
+                  <select id="archive-category" value={selectedCategory} onChange={(event) => setSelectedCategory(event.target.value)} className={inputClass}>
+                    <option value="">সব ক্যাটাগরি</option>
+                    {categoryList.map((category) => <option key={category.id} value={category.id}>{category.name_bn ?? category.name}</option>)}
+                  </select>
                 </div>
 
-                {/* Filters */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4 border-t pt-4 items-center">
-                    <div className="col-span-1 lg:col-span-10">
-                        <div className="grid grid-cols-12 gap-4">
-                            {/* Date picker */}
-                            <Calendar
-                                startDate={startDate}
-                                endDate={endDate}
-                                setStartDate={setStartDate}
-                                setEndDate={setEndDate}
-                            />
+                <details className="mt-3">
+                  <summary className="w-fit cursor-pointer text-sm text-slate-600 hover:text-orange-600">এলাকা দিয়ে খুঁজুন</summary>
+                  <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <select aria-label="বিভাগ" value={selectedDivision} onChange={(event) => setSelectedDivision(event.target.value)} className={inputClass}>
+                      <option value="">সব বিভাগ</option>
+                      {divisionList.map((item) => <option key={item.id} value={item.id}>{item.name_bn}</option>)}
+                    </select>
+                    <select aria-label="জেলা" value={selectedDistrict} onChange={(event) => setSelectedDistrict(event.target.value)} disabled={!selectedDivision} className={`${inputClass} disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400`}>
+                      <option value="">সব জেলা</option>
+                      {districtList.map((item) => <option key={item.id} value={item.id}>{item.name_bn ?? item.name}</option>)}
+                    </select>
+                    <select aria-label="উপজেলা" value={selectedUpazila} onChange={(event) => setSelectedUpazila(event.target.value)} disabled={!selectedDistrict} className={`${inputClass} disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400`}>
+                      <option value="">সব উপজেলা</option>
+                      {upazilaList.map((item) => <option key={item.id} value={item.id}>{item.name_bn ?? item.name}</option>)}
+                    </select>
+                  </div>
+                </details>
 
-                            {/* Category dropdown */}
-                            <div className="col-span-6 lg:col-span-4">
-                                <select
-                                    value={selectedCategory}
-                                    onChange={(e) => setSelectedCategory(e.target.value)}
-                                    className="selectArrow w-full text-black rounded-sm p-3 text-base border-[1px] border-gray-300 focus:outline-0 cursor-pointer"
-                                >
-                                    <option value="">ক্যাটাগরি</option>
-                                    {categoryList.map((category) => (
-                                        <option key={category.id} value={category.id}>
-                                            {category.name_bn ?? category.name}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
-
-                            {/* Division dropdown */}
-                            <div className="col-span-6 lg:col-span-4">
-                                <select
-                                    value={selectedDivision}
-                                    onChange={(e) => setSelectedDivision(e.target.value)}
-                                    className="selectArrow w-full text-black rounded-sm p-3 text-base border-[1px] border-gray-300 focus:outline-0 cursor-pointer"
-                                >
-                                    <option value="">বিভাগ</option>
-                                    {divisionList.map((division) => (
-                                        <option key={division.id} value={division.id}>
-                                            {division.name_bn}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
-
-                            {/* District dropdown */}
-                            <div className="col-span-6 lg:col-span-4">
-                                <select
-                                    value={selectedDistrict}
-                                    onChange={(e) => setSelectedDistrict(e.target.value)}
-                                    disabled={!selectedDivision}
-                                    className="selectArrow w-full text-black rounded-sm p-3 text-base border-[1px] border-gray-300 focus:outline-0 cursor-pointer"
-                                >
-                                    <option value="">জেলা</option>
-                                    {districtList.map((district) => (
-                                        <option key={district.id} value={district.id}>
-                                            {district.name_bn ?? district.name}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
-
-                            {/* Upazila dropdown */}
-                            <div className="col-span-6 lg:col-span-4">
-                                <select
-                                    value={selectedUpazila}
-                                    onChange={(e) => setSelectedUpazila(e.target.value)}
-                                    disabled={!selectedDistrict}
-                                    className="selectArrow w-full text-black rounded-sm p-3 text-base border-[1px] border-gray-300 focus:outline-0 cursor-pointer"
-                                >
-                                    <option value="">উপজেলা</option>
-                                    {upazilaList.map((upazila) => (
-                                        <option key={upazila.id} value={upazila.id}>
-                                            {upazila.name_bn ?? upazila.name}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Buttons */}
-                    <div className="col-span-1 lg:col-span-2 md:space-y-4 md:pl-4 md:border-l grid grid-cols-2 md:grid-cols-1 gap-4 md:gap-0">
-                        <button
-                            onClick={handleReset}
-                            className="w-full flex gap-4 px-6 py-3.5 items-center justify-center bg-gray-200 hover:bg-gray-300"
-                        >
-                            সকল খবর
-                        </button>
-                        <button
-                            onClick={handleSearchArchive}
-                            className="w-full flex gap-4 px-6 py-3.5 items-center justify-center text-white bg-green-500 hover:bg-green-600"
-                        >
-                            <BiSearchAlt2 size={22} />
-                            খুঁজুন
-                        </button>
-                    </div>
+                <div className="mt-4 flex justify-center gap-3">
+                  <button type="button" onClick={reset} disabled={loading} className="rounded px-4 py-2.5 text-slate-600 hover:bg-slate-100 disabled:opacity-50">রিসেট</button>
+                  <button type="button" onClick={() => search()} disabled={loading} className="flex min-w-52 items-center justify-center gap-2 bg-red-600 px-8 py-2.5 text-lg font-semibold text-white transition hover:bg-red-700 disabled:opacity-60">
+                    <BiSearchAlt2 size={21} />{loading ? "খোঁজা হচ্ছে..." : "খুঁজুন"}
+                  </button>
                 </div>
+              </section>
 
-                {/* Archive content */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mb-8 border-t pt-4">
-                    {contents.length > 0 ? (
-                        contents.map((newsItem) => (
-                            <NewsItemArchive key={newsItem.id} newsItem={newsItem} />
-                        ))
-                    ) : (
-                        <NoContentFound />
-                    )}
+              <section aria-label="সংরক্ষিত সংবাদ" className="grid grid-cols-1 gap-x-5 md:grid-cols-2">
+                {contents.length > 0 ? contents.map((item) => <NewsItemArchive key={item.id} newsItem={item} />) : <div className="col-span-full py-10"><NoContentFound /></div>}
+              </section>
+
+              {currentPage < lastPage && contents.length > 0 && (
+                <div className="flex justify-center py-6">
+                  <button type="button" onClick={() => search(currentPage + 1, true)} disabled={loading} className="rounded bg-orange-500 px-6 py-2.5 font-semibold text-white hover:bg-orange-600 disabled:opacity-50">
+                    {loading ? "লোড হচ্ছে..." : "আরও দেখুন"}
+                  </button>
                 </div>
+              )}
+            </main>
 
-                {/* Load more */}
-                {currentPage < lastPage && contents.length > 0 && (
-                    <div className="flex justify-center">
-                        <button
-                            onClick={handleLoadMore}
-                            disabled={loading}
-                            className={`text-white text-lg bg-red-600 px-4 py-2 flex items-center justify-center gap-4 rounded-sm hover:bg-red-500 ${loading ? "opacity-50 cursor-not-allowed" : ""
-                                }`}
-                        >
-                            {loading ? "লোড হচ্ছে..." : "আরও দেখুন"}
-                        </button>
-                    </div>
-                )}
-            </Container>
+            <aside className="hidden xl:block" aria-label="বিজ্ঞাপন">
+              <div className="sticky top-4"><Advertisement width={160} height={600} label="বিজ্ঞাপন" /></div>
+            </aside>
+          </div>
         </div>
-    );
+      </Container>
+    </div>
+  );
 };
 
 export default ArchivePage;

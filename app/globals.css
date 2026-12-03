@@ -25,6 +25,11 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
+/* Keep archive date controls focused on day and month; the picker still keeps the full date value. */
+.date-input-bangla::-webkit-datetime-edit-year-field {
+  display: none;
+}
+
 /* Content details css */
 .content-details p {
   margin-bottom: 10px;
