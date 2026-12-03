@@ -210,6 +210,8 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
               ই-পেপার
             </Link>
 
+            <Link href="/converter" prefetch={false} className={utilityLinkClass}>বাংলা কনভার্টার</Link>
+
             <div
               ref={dropdownRef}
               className="relative"

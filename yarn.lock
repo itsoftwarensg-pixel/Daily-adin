@@ -148,6 +148,11 @@
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
 
+"@kovapdf/bijoy-unicode@1.0.1":
+  version "1.0.1"
+  resolved "https://registry.npmjs.org/@kovapdf/bijoy-unicode/-/bijoy-unicode-1.0.1.tgz"
+  integrity sha512-QeaQx3qYja7x/EjsQgqa/k52HfZ/2dfTECxwtQZYFrTnpmYsjG494X9nOnJtdCFFZsgKeJxpfokN+qirQ3QhjQ==
+
 "@next/env@15.5.28":
   version "15.5.28"
   resolved "https://registry.npmjs.org/@next/env/-/env-15.5.28.tgz"

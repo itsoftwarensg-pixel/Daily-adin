@@ -28,6 +28,7 @@ export default function ApplicationFooter() {
     // Previous destination: "#about-us".
     { href: "/about-us", label: "আমাদের সম্পর্কে" },
     { href: "/team", label: "আমরা" },
+    { href: "/converter", label: "বাংলা কনভার্টার" },
   ];
 
   const socialLinks = [
