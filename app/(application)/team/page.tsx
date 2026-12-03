@@ -61,7 +61,7 @@ export default function TeamPage() {
         {/* Previous leadership layout placed all cards in one 250px column. */}
         <ul aria-label="ব্যবস্থাপনা" className="mx-auto grid max-w-[250px]">
           {/* This portrait previously used the shared default crop. */}
-          <TeamCard name="ইউসুফ আলী" role="ব্যবস্থাপনা পরিচালক" photo="/images/team-usuf-ali.webp" fillPortrait />
+          <TeamCard name="ইউসুফ আলী" role="প্রকাশক" photo="/images/team-usuf-ali.webp" fillPortrait />
         </ul>
         <ul aria-label="সম্পাদকীয় নেতৃত্ব" className="mx-auto mt-4 grid max-w-[516px] grid-cols-2 gap-3 sm:gap-4">
           {editorialTeam.map(({ name, role, photo }) => (
@@ -154,7 +154,7 @@ export default function TeamPage() {
 //             <section className="mt-8 border-t border-red-200 pt-5 sm:mt-10" aria-labelledby="leadership-heading">
 //               <h2 id="leadership-heading" className="mb-4 text-lg font-semibold text-black">নেতৃত্ব</h2>
 //               <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5">
-//                 <LeadershipCard name="ইউসুফ আলী" role="ব্যবস্থাপনা পরিচালক" photo="/images/team-usuf-ali.webp" />
+//                 <LeadershipCard name="ইউসুফ আলী" role="প্রকাশক" photo="/images/team-usuf-ali.webp" />
 //                 {editorialTeam.map(({ name, role, photo }) => (
 //                   <LeadershipCard key={role} name={name} role={role} photo={photo} />
 //                 ))}
@@ -239,7 +239,7 @@ export default function TeamPage() {
 //             <section className="mt-6 sm:mt-8" aria-labelledby="leadership-heading">
 //               <h2 id="leadership-heading" className="mb-3 text-center text-xl font-bold text-slate-900">নেতৃত্ব</h2>
 //               <ul className="grid grid-cols-2 divide-x divide-slate-200 border-y border-slate-200 bg-slate-50">
-//                 <LeadershipCard name="ইউসুফ আলী" role="ব্যবস্থাপনা পরিচালক" photo="/images/team-usuf-ali.webp" />
+//                 <LeadershipCard name="ইউসুফ আলী" role="প্রকাশক" photo="/images/team-usuf-ali.webp" />
 //                 {editorialTeam.map(({ name, role, photo }) => (
 //                   <LeadershipCard key={role} name={name} role={role} photo={photo} />
 //                 ))}
@@ -324,7 +324,7 @@ export default function TeamPage() {
 //             <section className="mt-6 sm:mt-8" aria-labelledby="leadership-heading">
 //               <h2 id="leadership-heading" className="mb-4 text-xl font-bold text-neutral-900">নেতৃত্ব</h2>
 //               <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5">
-//                 <LeadershipCard name="ইউসুফ আলী" role="ব্যবস্থাপনা পরিচালক" photo="/images/team-usuf-ali.webp" />
+//                 <LeadershipCard name="ইউসুফ আলী" role="প্রকাশক" photo="/images/team-usuf-ali.webp" />
 //                 {editorialTeam.map(({ name, role, photo }) => (
 //                   <LeadershipCard key={role} name={name} role={role} photo={photo} />
 //                 ))}
@@ -402,7 +402,7 @@ export default function TeamPage() {
 //             <section className="mt-8 border-t border-neutral-800 pt-5 sm:mt-10" aria-labelledby="leadership-heading">
 //               <h2 id="leadership-heading" className="mb-4 text-lg font-semibold text-neutral-200">নেতৃত্ব</h2>
 //               <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5">
-//                 <LeadershipCard name="ইউসুফ আলী" role="ব্যবস্থাপনা পরিচালক" photo="/images/team-usuf-ali.webp" />
+//                 <LeadershipCard name="ইউসুফ আলী" role="প্রকাশক" photo="/images/team-usuf-ali.webp" />
 //                 {editorialTeam.map(({ name, role, photo }) => (
 //                   <LeadershipCard key={role} name={name} role={role} photo={photo} />
 //                 ))}
@@ -467,7 +467,7 @@ export default function TeamPage() {
 //         <h1 className="mb-6 text-center text-3xl font-bold underline decoration-red-600 decoration-2 underline-offset-8">আমরা</h1>
 //         <ul className="mx-auto grid max-w-56 gap-4">
 //           {/* <TeamCard name="Usuf Ali" role="Managing Director" /> */}
-//           <TeamCard name="ইউসুফ আলী" role="ব্যবস্থাপনা পরিচালক" photo="/images/team-usuf-ali.webp" />
+//           <TeamCard name="ইউসুফ আলী" role="প্রকাশক" photo="/images/team-usuf-ali.webp" />
 //         </ul>
 //         {/* The acting editor previously appeared in the single-card row above. */}
 //         {/* <ul className="mx-auto mt-4 grid max-w-[29rem] grid-cols-2 gap-3 sm:gap-5"> */}
