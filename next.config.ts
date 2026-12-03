@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
         formats: ["image/webp"],
         qualities: [65, 75, 100],
         minimumCacheTTL: 3600,
+        // Previously the image cache used half of free disk space (20 GB observed in production).
+        maximumDiskCacheSize: 2 * 1024 * 1024 * 1024,
         remotePatterns: [
             {
                 // protocol: "https",
