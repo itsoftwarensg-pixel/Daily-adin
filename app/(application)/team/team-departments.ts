@@ -24,31 +24,6 @@ export const teamDepartments = [
     ],
   },
   {
-    id: "it",
-    title: "আইটি ও গ্রাফিক্স বিভাগ",
-    members: [
-      // { name: "মো. রায়হান রেজা", role: "সিনিয়র আইটি অফিসার" },
-      // Previous designation: সিনিয়র আইটি অফিসার
-      { name: "মো. রায়হান রেজা", role: "আইটি বিভাগীয় প্রধান", photo: "/images/team-raihan-reza.png" },
-      { name: "মোহাম্মদ আল-মারুফ", role: "উপব্যবস্থাপক, আইটি ও ব্র্যান্ডিং", photo: "/images/team-mohammad-al-maruf.jpg" },
-      // { name: "তারেক হোসেন সাগর", role: "জ্যেষ্ঠ আইটি কর্মকর্তা" },
-      // ZIP portrait was excluded at the user's request.
-      { name: "তারেক হোসেন সাগর", role: "জ্যেষ্ঠ আইটি কর্মকর্তা", photo: "/images/team-tareq-hossain-sagor.webp" },
-      { name: "সোহানুর রহমান সোহান", role: "সিনিয়র আইটি অফিসার", photo: "/images/team-sohanur-rahman-sohan.png" },
-      // Previous portrait: /images/team-joy-krisno-ray.png
-      // Previous navy portrait: /images/team-joy-krisno-ray-navy.png
-      // Previous generated portrait: /images/team-joy-krisno-ray-passport.png
-      // Previous wider crop: /images/team-joy-krisno-ray-passport-original.png
-      // Joy's portrait previously used the default contain fit.
-      { name: "জয় কৃষ্ণ রায়", role: "সফটওয়্যার ইঞ্জিনিয়ার", photo: "/images/team-joy-krisno-ray-passport-close.png", fillPortrait: true },
-      { name: "মো. তসলিম উদ্দিন তুষার", role: "গ্রাফিক্স ডিজাইনার", photo: "/images/team-toslim-uddin-tushar.jpg" },
-      { name: "মো. আলমগীর হোসেন", role: "গ্রাফিক্স ডিজাইনার" },
-      { name: "উবায়েদুল হক", role: "গ্রাফিক্স ডিজাইনার", photo: "/images/team-obaidul-haque.jpg" },
-      { name: "মো. শাকিল হোসেন", role: "কম্পিউটার অপারেটর", photo: "/images/team-sakil-hossain.jpg" },
-      { name: "মো. রাকিবুল হক", role: "কম্পিউটার অপারেটর", photo: "/images/team-rakibul-haque.jpg" },
-    ],
-  },
-  {
     id: "central-desk",
     title: "সেন্ট্রাল ডেস্ক",
     members: [
@@ -68,30 +43,6 @@ export const teamDepartments = [
       { name: "ইসলামুল হাফিজ নির্জন", role: "সহ-সম্পাদক" },
       { name: "রিয়াজ হোসেন তুষার", role: "সহ-সম্পাদক" },
       { name: "মো. এমদাদুল হক ভূঁইয়া", role: "সহ-সম্পাদক" },
-    ],
-  },
-  {
-    id: "marketing",
-    title: "বিপণন বিভাগ",
-    members: [
-      { name: "ইমামুল আহসান", role: "মহাব্যবস্থাপক, বিপণন", photo: "/images/team-imamul-ahsan.jpg" },
-      { name: "মো.জসিমউদ্দীন মিয়াঁ", role: "জ্যেষ্ঠ সহকারী ব্যবস্থাপক", photo: "/images/team-jasshimuddin-miah.jpg" },
-      { name: "নুরুজ্জামান শাহীন", role: "জ্যেষ্ঠ সহকারী ব্যবস্থাপক" },
-      { name: "জুবায়েদ হোসেন সৈকত", role: "সহকারী ব্যবস্থাপক, বিপণন", photo: "/images/team-zubayed-hossain-saikat.jpg" },
-      { name: "শোয়েব জামান খান", role: "জ্যেষ্ঠ বিপণন নির্বাহী", photo: "/images/team-shoeb-zaman-khan.jpg" },
-      { name: "মো. জামাল উদ্দিন", role: "বিপণন নির্বাহী", photo: "/images/team-jamal-uddin.jpg" },
-      { name: "মো. আরিফুল ইসলাম", role: "বিপণন নির্বাহী" },
-      { name: "তরিকুল ইসলাম ভূঁইয়া", role: "বিপণন নির্বাহী, ডেস্ক" },
-    ],
-  },
-  {
-    id: "circulation",
-    title: "সার্কুলেশন বিভাগ",
-    members: [
-      { name: "মো. ফখরুল ইসলাম মোহন", role: "সার্কুলেশন ব্যবস্থাপক", photo: "/images/team-fakhrul-islam-mohon.jpg" },
-      { name: "মো. জিহাদ হোসেন", role: "সার্কুলেশন সহকারী" },
-      { name: "আব্দুল কুদ্দুস", role: "বিট সুপারভাইজার" },
-      { name: "শফিকুল ইসলাম", role: "সহকারী বিট সুপারভাইজার" },
     ],
   },
   {
@@ -129,6 +80,55 @@ export const teamDepartments = [
       { name: "সুজন রায়", role: "নিউজ প্রেজেন্টার" },
       { name: "সাফাত বিন ফরিদ সেফা", role: "ভয়েজ এডিটর" },
       { name: "মো. কামাল হোসেন", role: "ক্যমেরাপারসন", photo: "/images/team-kamal-hossain-videographer.jpg" },
+    ],
+  },
+  {
+    id: "marketing",
+    title: "বিপণন বিভাগ",
+    members: [
+      { name: "ইমামুল আহসান", role: "মহাব্যবস্থাপক, বিপণন", photo: "/images/team-imamul-ahsan.jpg" },
+      { name: "মো.জসিমউদ্দীন মিয়াঁ", role: "জ্যেষ্ঠ সহকারী ব্যবস্থাপক", photo: "/images/team-jasshimuddin-miah.jpg" },
+      { name: "নুরুজ্জামান শাহীন", role: "জ্যেষ্ঠ সহকারী ব্যবস্থাপক" },
+      { name: "জুবায়েদ হোসেন সৈকত", role: "সহকারী ব্যবস্থাপক, বিপণন", photo: "/images/team-zubayed-hossain-saikat.jpg" },
+      { name: "শোয়েব জামান খান", role: "জ্যেষ্ঠ বিপণন নির্বাহী", photo: "/images/team-shoeb-zaman-khan.jpg" },
+      { name: "মো. জামাল উদ্দিন", role: "বিপণন নির্বাহী", photo: "/images/team-jamal-uddin.jpg" },
+      { name: "মো. আরিফুল ইসলাম", role: "বিপণন নির্বাহী" },
+      { name: "তরিকুল ইসলাম ভূঁইয়া", role: "বিপণন নির্বাহী, ডেস্ক" },
+    ],
+  },
+  {
+    id: "circulation",
+    title: "সার্কুলেশন বিভাগ",
+    members: [
+      { name: "মো. ফখরুল ইসলাম মোহন", role: "সার্কুলেশন ব্যবস্থাপক", photo: "/images/team-fakhrul-islam-mohon.jpg" },
+      { name: "মো. জিহাদ হোসেন", role: "সার্কুলেশন সহকারী" },
+      { name: "আব্দুল কুদ্দুস", role: "বিট সুপারভাইজার" },
+      { name: "শফিকুল ইসলাম", role: "সহকারী বিট সুপারভাইজার" },
+    ],
+  },
+  {
+    id: "it",
+    title: "আইটি ও গ্রাফিক্স বিভাগ",
+    members: [
+      // { name: "মো. রায়হান রেজা", role: "সিনিয়র আইটি অফিসার" },
+      // Previous designation: সিনিয়র আইটি অফিসার
+      { name: "মো. রায়হান রেজা", role: "আইটি বিভাগীয় প্রধান", photo: "/images/team-raihan-reza.png" },
+      { name: "মোহাম্মদ আল-মারুফ", role: "উপব্যবস্থাপক, আইটি ও ব্র্যান্ডিং", photo: "/images/team-mohammad-al-maruf.jpg" },
+      // { name: "তারেক হোসেন সাগর", role: "জ্যেষ্ঠ আইটি কর্মকর্তা" },
+      // ZIP portrait was excluded at the user's request.
+      { name: "তারেক হোসেন সাগর", role: "জ্যেষ্ঠ আইটি কর্মকর্তা", photo: "/images/team-tareq-hossain-sagor.webp" },
+      { name: "সোহানুর রহমান সোহান", role: "সিনিয়র আইটি অফিসার", photo: "/images/team-sohanur-rahman-sohan.png" },
+      // Previous portrait: /images/team-joy-krisno-ray.png
+      // Previous navy portrait: /images/team-joy-krisno-ray-navy.png
+      // Previous generated portrait: /images/team-joy-krisno-ray-passport.png
+      // Previous wider crop: /images/team-joy-krisno-ray-passport-original.png
+      // Joy's portrait previously used the default contain fit.
+      { name: "জয় কৃষ্ণ রায়", role: "সফটওয়্যার ইঞ্জিনিয়ার", photo: "/images/team-joy-krisno-ray-passport-close.png", fillPortrait: true },
+      { name: "মো. তসলিম উদ্দিন তুষার", role: "গ্রাফিক্স ডিজাইনার", photo: "/images/team-toslim-uddin-tushar.jpg" },
+      { name: "মো. আলমগীর হোসেন", role: "গ্রাফিক্স ডিজাইনার" },
+      { name: "উবায়েদুল হক", role: "গ্রাফিক্স ডিজাইনার", photo: "/images/team-obaidul-haque.jpg" },
+      { name: "মো. শাকিল হোসেন", role: "কম্পিউটার অপারেটর", photo: "/images/team-sakil-hossain.jpg" },
+      { name: "মো. রাকিবুল হক", role: "কম্পিউটার অপারেটর", photo: "/images/team-rakibul-haque.jpg" },
     ],
   },
   {

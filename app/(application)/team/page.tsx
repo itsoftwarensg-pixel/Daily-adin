@@ -52,21 +52,35 @@ function TeamCard({ name, role, photo, fillPortrait = false }: TeamMember & { fi
 const headingClass = "mb-4 text-center text-xl font-bold text-black underline decoration-red-600 underline-offset-4";
 const departmentGrid = "grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4";
 
+function Department({ id, title, members, nested = false }: (typeof teamDepartments)[number] & { nested?: boolean }) {
+  const Heading = nested ? "h3" : "h2";
+  const visibleMembers = members.filter(({ name }) => !editorialTeam.some((editor) => editor.name === name));
+
+  return (
+    <section id={`team-${id}`} className="mt-10 scroll-mt-24" aria-labelledby={`team-${id}-heading`}>
+      <Heading id={`team-${id}-heading`} className={headingClass}>{title}</Heading>
+      <ul className={departmentGrid}>
+        {visibleMembers.map((member) => <TeamCard key={member.name} {...member} />)}
+      </ul>
+    </section>
+  );
+}
+
+const digitalDepartments = teamDepartments.filter(({ id }) => id === "online" || id === "multimedia");
+
 export default function TeamPage() {
   return (
     <Container>
       {/* Previous directory and leadership widths were 960px and 220px. */}
       <div className="mx-auto max-w-[1080px] py-8 sm:py-10">
         <h1 className={headingClass}>আমরা</h1>
-        {/* Previous leadership layout placed all cards in one 250px column. */}
-        <ul aria-label="ব্যবস্থাপনা" className="mx-auto grid max-w-[250px]">
-          {/* This portrait previously used the shared default crop. */}
-          <TeamCard name="ইউসুফ আলী" role="প্রকাশক" photo="/images/team-usuf-ali.webp" fillPortrait />
-        </ul>
-        <ul aria-label="সম্পাদকীয় নেতৃত্ব" className="mx-auto mt-4 grid max-w-[516px] grid-cols-2 gap-3 sm:gap-4">
+        {/* The publisher previously appeared in a separate row above the editor. */}
+        <ul aria-label="সম্পাদক ও প্রকাশক" className="mx-auto grid max-w-[516px] grid-cols-2 gap-3 sm:gap-4">
           {editorialTeam.map(({ name, role, photo }) => (
             <TeamCard key={role} name={name} role={role} photo={photo} />
           ))}
+          {/* <TeamCard name="ইউসুফ আলী" role="প্রকাশক" photo="/images/team-usuf-ali.webp" fillPortrait /> */}
+          <TeamCard name="ইউসুফ আলী খান" role="প্রকাশক" photo="/images/team-usuf-ali.webp" fillPortrait />
         </ul>
 
         {/* Previous sample newsroom and IT sections
@@ -94,16 +108,15 @@ export default function TeamPage() {
           ))}
         </nav>
 
-        {teamDepartments.map(({ id, title, members }) => {
-          // const departmentMembers = id === "it" ? [...itTeam, ...members] : members;
-          const visibleMembers = members.filter(({ name }) => !editorialTeam.some((editor) => editor.name === name));
+        {/* The previous directory rendered each department as a top-level section. */}
+        {teamDepartments.map((department) => {
+          if (department.id === "multimedia") return null;
+          if (department.id !== "online") return <Department key={department.id} {...department} />;
 
           return (
-            <section key={id} id={`team-${id}`} className="mt-10 scroll-mt-24" aria-labelledby={`team-${id}-heading`}>
-              <h2 id={`team-${id}-heading`} className={headingClass}>{title}</h2>
-              <ul className={departmentGrid}>
-                {visibleMembers.map((member) => <TeamCard key={member.name} {...member} />)}
-              </ul>
+            <section key="digital" id="team-digital" className="mt-10 scroll-mt-24 border-t border-red-100 pt-5" aria-labelledby="team-digital-heading">
+              <h2 id="team-digital-heading" className={headingClass}>ডিজিটাল বিভাগ</h2>
+              {digitalDepartments.map((item) => <Department key={item.id} {...item} nested />)}
             </section>
           );
         })}
