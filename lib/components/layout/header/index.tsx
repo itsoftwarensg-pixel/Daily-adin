@@ -2,6 +2,7 @@ import React from "react";
 import Container from "@/lib/components/common/container";
 import TopBar from "@/lib/components/layout/header/TopBar";
 import Navbar from "@/lib/components/layout/header/Navbar";
+import { orderHeaderMenus } from "./menu-order";
 import { getBnDateTimeAction, getMenuAction } from "@/app/actions/utils";
 import { AJKER_PATRIKA_PAGE } from "@/lib/config/constant";
 import { ImageWithFallback } from "@/lib/components/image";
@@ -11,10 +12,12 @@ import Link from "next/link";
 export default async function ApplicationHeader() {
   // Previously also fetched the personality category for the inactive TopBar card.
   // getCategoryBySlugAction(CATEGORY_SLUG.PERSONALITY, "position_contents")
-  const [dateTimeBn, menus] = await Promise.all([
+  const [dateTimeBn, sourceMenus] = await Promise.all([
     getBnDateTimeAction(),
     getMenuAction(),
   ]);
+  // The header previously rendered the order returned by getMenuAction directly.
+  const menus = orderHeaderMenus(sourceMenus);
 
   return (
     <>
@@ -40,7 +43,7 @@ export default async function ApplicationHeader() {
           </Link>
         </div>
       </div>
-      <div className="w-full bg-white sticky top-0 z-50 md:top-auto">
+      <div data-adin-masthead className="w-full bg-white sticky top-0 z-50 md:top-auto">
 
         <Container>
           <div className="w-full flex flex-col gap-2 pt-3">

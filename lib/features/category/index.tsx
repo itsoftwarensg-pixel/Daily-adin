@@ -11,6 +11,7 @@ import { Category, ContentItem } from "@/lib/types/category.page";
 import InnnerInitalContents from "@/lib/components/inner-initial-contents";
 import NoContentFound from "@/lib/components/no-content-found";
 import Advertisement from "@/lib/components/common/advertisement";
+import { orderSubsections } from "@/lib/components/layout/header/menu-order";
 
 // Define the props type
 interface Props {
@@ -40,7 +41,8 @@ const CategoryIndex = ({ category }: Props) => {
               category.subcategories &&
               category.subcategories.length > 0 && (
                 <ul className="flex gap-4 whitespace-nowrap">
-                  {category.subcategories.map((subCat, index) => (
+                  {/* Previously mapped category.subcategories in API order. */}
+                  {orderSubsections(category.full_url, category.subcategories, (subCat) => subCat.alias).map((subCat, index) => (
                     <li
                       key={index}
                       className="pr-4 border-r shrink-0 last:border-r-0"

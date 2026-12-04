@@ -11,6 +11,7 @@ import LatestPopular from "../latest-popular";
 import { FiAlertCircle } from "react-icons/fi";
 import NoContentFound from "@/lib/components/no-content-found";
 import Advertisement from "@/lib/components/common/advertisement";
+import { orderSubsections } from "@/lib/components/layout/header/menu-order";
 
 // Props
 interface Props {
@@ -48,7 +49,8 @@ const SubCategoryIndex = ({ subCategory, category, contents }: Props) => {
                 category.subcategories &&
                 category.subcategories.length > 0 && (
                   <ul className="flex gap-4 whitespace-nowrap">
-                    {category.subcategories.map((subCat, index) => (
+                    {/* Previously mapped category.subcategories in API order. */}
+                    {orderSubsections(category.full_url, category.subcategories, (subCat) => subCat.alias).map((subCat, index) => (
                       <li
                         key={index}
                         className={
