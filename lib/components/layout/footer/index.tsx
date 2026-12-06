@@ -81,7 +81,7 @@ export default function ApplicationFooter() {
             <h2 className={headingClass}>সম্পাদকীয়</h2>
             <div className="space-y-2">
               {editorialTeam.map(({ role, name }) => (
-                <p key={role}><span className="font-semibold text-black">{role}:</span> {name}</p>
+                <p key={role}><span className="font-semibold text-black">{role}{role === "প্রকাশক" ? " :" : ":"}</span> {name}</p>
               ))}
               <p>শরীয়তপুর প্রিন্টিং প্রেস ২৮/বি, টয়েনলি সার্কুলার রোড, মতিঝিল-১০০০, ঢাকা থেকে মুদ্রিত</p>
             </div>
