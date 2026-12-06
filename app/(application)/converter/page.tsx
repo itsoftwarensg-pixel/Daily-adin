@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+// import Image from "next/image";
 import Container from "@/lib/components/common/container";
 import BanglaConverter from "./converter";
 
@@ -11,9 +11,11 @@ export const metadata: Metadata = {
 
 export default function ConverterPage() {
   return (
-    <div className="min-h-[calc(100vh-9rem)] bg-[#d3d3d3] py-4 sm:py-5">
+    // Previously the converter used a solid gray page background.
+    <div className="min-h-[calc(100vh-9rem)] border-t-2 border-red-700 bg-slate-50 py-5 sm:py-7">
       <Container>
         <div className="mx-auto max-w-[1110px]">
+          {/* Previous page-level logo repeated the masthead.
           <div className="mb-5 flex justify-center sm:mb-6">
             <Image
               src="/logo.png"
@@ -24,6 +26,8 @@ export default function ConverterPage() {
               className="h-auto w-[190px] object-contain sm:w-[250px]"
             />
           </div>
+          */}
+          <h1 className="mb-4 border-b border-slate-200 pb-3 text-2xl font-bold text-slate-950 sm:text-3xl">বাংলা কনভার্টার</h1>
           <BanglaConverter />
         </div>
       </Container>

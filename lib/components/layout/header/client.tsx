@@ -6,6 +6,7 @@ import TopBar from "@/lib/components/layout/header/TopBar";
 import Navbar from "@/lib/components/layout/header/Navbar";
 import { getBnDateTimeAction, getMenuAction } from "@/app/actions/utils";
 import { NavbarMenuItem } from "@/lib/types/common.types";
+import { orderHeaderMenus } from "./menu-order";
 
 export function ApplicationHeaderClient() {
   const [dateTimeBn, setDateTimeBn] = useState<string>("");
@@ -20,7 +21,8 @@ export function ApplicationHeaderClient() {
           getMenuAction(),
         ]);
         if (dateRes) setDateTimeBn(dateRes);
-        if (menuRes) setMenus(menuRes);
+        // if (menuRes) setMenus(menuRes);
+        if (menuRes) setMenus(orderHeaderMenus(menuRes));
       } catch (error) {
         console.error("Error fetching header data:", error);
       } finally {
@@ -32,7 +34,7 @@ export function ApplicationHeaderClient() {
 
   return (
     <>
-      <div className="w-full bg-white sticky top-0 z-50 md:top-auto">
+      <div data-adin-masthead className="w-full bg-white sticky top-0 z-50 md:top-auto">
         <Container>
           <div className="w-full flex flex-col gap-2 pt-3">
             <TopBar menus={menus} dateTimeBn={dateTimeBn} />

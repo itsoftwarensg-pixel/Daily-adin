@@ -2,6 +2,14 @@ import React from "react";
 import Link from "@/lib/components/common/site-link";
 import ImageWithFallback from "@/lib/components/image/ImageWithFallback";
 import { ContentItemType } from "@/lib/types/latest.page";
+import { parsePublicationDate } from "@/lib/utils/relativeTime";
+
+const publicationTime = new Intl.DateTimeFormat("bn-BD", {
+  timeZone: "Asia/Dhaka",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
 
 interface Props {
   newsItem: ContentItemType;
@@ -11,6 +19,7 @@ const NewsItemLatest = ({ newsItem }: Props) => {
   if (!newsItem) {
     return null;
   }
+  const published = newsItem.created_at ? parsePublicationDate(newsItem.created_at) : null;
 
   return (
     <>
@@ -29,7 +38,12 @@ const NewsItemLatest = ({ newsItem }: Props) => {
               }
               {newsItem.heading}
             </h4>
-            <p className="text-sm text-gray-500">{newsItem.created_at_bangla}</p>
+            {/* <p className="text-sm text-gray-500">{newsItem.created_at_bangla}</p> */}
+            {published && (
+              <time dateTime={published.toISOString()} className="text-sm text-gray-500">
+                {publicationTime.format(published)}
+              </time>
+            )}
           </div>
         </div>
       </Link>

@@ -101,11 +101,11 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
   return (
     <div className="w-full bg-white pb-2 md:pb-0 print:border-b-[#d4d4d4] print:border-b print:border-dashed border-b-red-500 border-b-2 md:border-none">
       {/* Previous masthead used a fixed 40px gap from medium screens upward. */}
-      {/* The previous masthead kept the date strip inside the right-hand column. */}
-      <div className="z-50 flex items-center justify-between gap-2 md:gap-4 lg:grid lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-6 lg:gap-y-2 lg:pt-2 print:!flex print:justify-center">
+      {/* Previous columns: Daily Adin, North South, and Titanic Bay, with auto-width outer tracks. */}
+      <div className="z-50 flex items-center justify-between gap-2 md:gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-x-8 lg:gap-y-3 lg:border-t-2 lg:border-red-700 lg:pt-3 print:!flex print:justify-center">
         <Link
           href={"/"}
-          className="relative overflow-hidden shrink-0 w-24 h-12 md:w-52 md:h-28 xl:w-80 xl:h-40"
+          className="relative overflow-hidden shrink-0 w-24 h-12 md:w-52 md:h-28 lg:col-start-2 lg:row-start-1 xl:w-[360px] xl:h-[170px]"
         >
           <ImageWithFallback
             src={logo}
@@ -117,12 +117,13 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
         </Link>
 
         {/* The previous logo wrapper had no explicit minimum width. */}
-        <div className="relative hidden min-w-0 overflow-hidden md:block lg:justify-self-center print:hidden">
+        <div className="relative hidden min-w-0 md:block lg:col-start-1 lg:row-start-1 lg:w-full lg:max-w-[350px] lg:justify-self-center print:hidden">
             {/* The desktop banner previously opened in the current tab. */}
             <Link
               href="https://northsouthgroup.com/"
               target="_blank"
               rel="noopener noreferrer"
+              className="block px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-700"
             >
           <ImageWithFallback
             src={northSouthGroupLogo}
@@ -170,16 +171,16 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
           {/* Previously the logo stood alone and the date appeared on a separate line. */}
           {/* The previous sponsor card was content-width with a 120px logo. */}
           {/* The previous card was up to 365px wide and sized its height to the content. */}
-          {/* The previous sponsor tile was 306px wide with a logo and a short label. */}
+          {/* The sponsor tile previously used a 122px minimum height and a 90px logo panel. */}
           {/* The previous desktop card gave most of its width to the text. */}
-          <Link href="https://www.titanicbay.com/" target="_blank" rel="noopener noreferrer" className="group grid min-h-[170px] w-[380px] grid-cols-[150px_minmax(0,1fr)] items-center gap-3 border border-slate-200 border-t-2 border-t-teal-800 bg-[#f8faf9] px-3 py-3 hover:border-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700 motion-safe:transition-shadow hover:shadow-sm xl:w-[460px] xl:grid-cols-[192px_minmax(0,1fr)] xl:gap-4 xl:px-4">
-            <span className="grid min-h-[128px] place-items-center overflow-hidden bg-white">
-              <ImageWithFallback src={topbarLogo} alt="Titanic Bay" width={192} height={82} sizes="(min-width: 1280px) 192px, 150px" unoptimized priority className="masthead-titanic-spin h-auto w-full object-contain" />
+          <Link href="https://www.titanicbay.com/" target="_blank" rel="noopener noreferrer" className="group grid min-h-[108px] w-full max-w-[365px] grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] items-center gap-3 border border-slate-200 border-t-2 border-t-teal-800 bg-[#f8faf9] px-3 py-2 hover:border-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700 motion-safe:transition-shadow hover:shadow-sm lg:col-start-3 lg:row-start-1 lg:justify-self-end xl:grid-cols-[minmax(0,142px)_minmax(0,1fr)]">
+            <span className="grid min-h-[78px] place-items-center overflow-hidden bg-white">
+              <ImageWithFallback src={topbarLogo} alt="Titanic Bay" width={142} height={60} sizes="142px" unoptimized priority className="masthead-titanic-spin h-auto w-full object-contain" />
             </span>
             <span className="border-l border-slate-200 pl-3 xl:pl-4">
-              <span className="block text-lg font-bold leading-snug text-slate-900 xl:text-xl">হোটেল ও রিসোর্টে মালিকানার সুযোগ</span>
-              <span className="mt-1.5 block text-sm leading-relaxed text-slate-700">একক ও যৌথ মালিকানা, স্যুট ও ভিলায় থাকার সুবিধা এবং পরিশোধের নিয়ম।</span>
-              <span className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-teal-800">
+              <span className="block text-base font-bold leading-snug text-slate-900">হোটেল ও রিসোর্টে মালিকানার সুযোগ</span>
+              <span className="mt-1 block text-sm leading-snug text-slate-700">একক ও যৌথ মালিকানা, স্যুট ও ভিলায় থাকার সুবিধা এবং পরিশোধের নিয়ম।</span>
+              <span className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-teal-800">
                 বিস্তারিত দেখুন
                 <span aria-hidden="true" className="inline-block motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1">→</span>
               </span>
@@ -189,9 +190,9 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
           {/* The utility strip previously aligned its contents to the right. */}
           {/* The previous strip wrapped and displayed the date in a gray box. */}
           {/* The previous utility row used a 24px right inset only on extra-wide screens. */}
-          <div className="col-span-3 flex items-center justify-center gap-2 whitespace-nowrap border-t border-slate-100 py-1.5 xl:gap-4">
+          <div className="col-span-3 flex items-center justify-center gap-2 whitespace-nowrap border-y border-red-100 bg-[#fff9f7] px-3 py-1 xl:gap-4">
             <div className="flex min-w-0 items-center gap-1">
-              <p className="mr-2 text-lg font-semibold leading-snug text-slate-900">{todayDate}</p>
+              <p className="mr-2 border-r border-red-200 pr-3 text-base font-semibold leading-snug text-slate-900 xl:mr-3 xl:pr-5 xl:text-lg">{todayDate}</p>
               <Link
                 href={`/${AJKER_PATRIKA_PAGE.slug}`}
                 className={utilityLinkClass}
@@ -210,7 +211,7 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
               ই-পেপার
             </Link>
 
-            <Link href="/converter" prefetch={false} className={utilityLinkClass}>বাংলা কনভার্টার</Link>
+            {/* <Link href="/converter" prefetch={false} className={utilityLinkClass}>বাংলা কনভার্টার</Link> */}
 
             <div
               ref={dropdownRef}

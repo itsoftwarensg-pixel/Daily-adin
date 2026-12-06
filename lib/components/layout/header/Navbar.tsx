@@ -2,9 +2,11 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import adinLogo from "@/public/logo.png";
 import { useRouter } from "next/navigation";
 import { FiSearch, FiX } from "react-icons/fi";
-import { AiOutlineHome } from "react-icons/ai";
+// import { AiOutlineHome } from "react-icons/ai";
 import { NavbarMenuItem } from "@/lib/types/common.types";
 import { IoIosArrowDown } from "react-icons/io";
 
@@ -18,6 +20,18 @@ const Navbar = ({ menus }: Props) => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [showCompactLogo, setShowCompactLogo] = useState(false);
+
+  useEffect(() => {
+    const masthead = document.querySelector("[data-adin-masthead]");
+    if (!masthead) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setShowCompactLogo(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
+    });
+    observer.observe(masthead);
+    return () => observer.disconnect();
+  }, []);
 
   const submitSearch = () => {
     const url = `/search?q=${encodeURIComponent(searchQuery.trim())}`;
@@ -65,23 +79,27 @@ const Navbar = ({ menus }: Props) => {
   return (
     <div className="w-full flex flex-col items-start justify-between gap-3 print:hidden">
       <div className="w-full h-full flex items-stretch justify-between bg-white">
-        <div ref={searchRef} className="flex-1 flex items-center px-4 py-2 pl-0">
+        {showCompactLogo && (
+          <Link
+            href="/"
+            aria-label="দৈনিক এদিন হোমপেজ"
+            prefetch={false}
+            className="mr-3 flex min-h-11 shrink-0 items-center border-r border-slate-200 pr-3 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-red-700"
+          >
+            <Image src={adinLogo} alt="" width={68} height={32} sizes="68px" className="h-auto w-[68px] object-contain" />
+          </Link>
+        )}
+        <div ref={searchRef} className="relative flex min-w-0 flex-1 items-stretch pr-2">
+          {/* The previous single row hid items after the seventh or tenth at narrower desktop sizes. */}
           {!searchOpen ? (
-            <div className="flex items-center gap-4">
-              <Link href={"/"} className="text-[18px] font-semibold text-black">
-                <AiOutlineHome />
-              </Link>
+            <div className="flex w-full flex-nowrap items-stretch gap-2.5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] 2xl:gap-4 [&::-webkit-scrollbar]:hidden">
+              {/* <Link href="/" className="text-[18px] font-semibold text-black"><AiOutlineHome /></Link> */}
               {menus &&
                 menus.length > 0 &&
                 menus.map((item, index) => (
                   <div
                     key={index}
-                    className={`relative flex-col ${index > 9
-                      ? "hidden xl:flex"
-                      : index > 6
-                        ? "hidden lg:flex"
-                        : "flex"
-                      }`}
+                    className="flex shrink-0 flex-col justify-center"
                     onMouseEnter={() =>
                       item.children && setOpenDropdown(item.text)
                     }
@@ -91,7 +109,7 @@ const Navbar = ({ menus }: Props) => {
                       href={item.href ?? "#"}
                       // Previous: visible menu links used Next.js' default prefetch.
                       prefetch={false}
-                      className="flex items-center gap-2 text-[17px] font-semibold text-black hover:text-red-500"
+                      className={`flex min-h-11 items-center gap-1 border-b-2 border-transparent text-base font-semibold hover:border-red-700 hover:text-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-red-700 ${item.href === "/latest" ? "text-red-800" : "text-slate-950"}`}
                     >
                       {item.text}
                       {item.children && (
@@ -106,7 +124,7 @@ const Navbar = ({ menus }: Props) => {
                     {!item.isMegaMenu &&
                       item.children &&
                       openDropdown === item.text && (
-                        <div className="absolute top-full left-0 w-36 bg-[#F4F4F4] rounded-md shadow-md z-50 py-2">
+                        <div className="absolute top-full z-50 w-36 rounded-md bg-[#F4F4F4] py-2 shadow-md">
                           {item.children.map((child) => {
                             const href = child.isCat
                               ? `${child.href}`
@@ -127,7 +145,7 @@ const Navbar = ({ menus }: Props) => {
                     {item.isMegaMenu &&
                       item.children &&
                       openDropdown === item.text && (
-                        <div className="absolute top-full -right-3 w-[600px] pt-1 z-50">
+                        <div className="absolute right-0 top-full z-50 w-[600px] max-w-full">
                           <div className="grid grid-cols-3 bg-[#F4F4F4] rounded-md shadow-md z-50 overflow-hidden py-2">
                             {item.children.map((child) => (
                               <Link

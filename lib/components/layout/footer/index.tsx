@@ -80,6 +80,7 @@ export default function ApplicationFooter() {
           <section>
             <h2 className={headingClass}>সম্পাদকীয়</h2>
             <div className="space-y-2">
+              {/* The footer previously listed every member of editorialTeam. */}
               {editorialTeam.map(({ role, name }) => (
                 <p key={role}><span className="font-semibold text-black">{role}{role === "প্রকাশক" ? " :" : ":"}</span> {name}</p>
               ))}
@@ -91,6 +92,16 @@ export default function ApplicationFooter() {
             <h2 className={headingClass}>যোগাযোগ করুন</h2>
             <address className="space-y-2 not-italic">
               <p>টাওয়ার-এ (২য় তলা), হাউস-১৩, রোড-১৭, বনানী, ঢাকা-১২১৩।</p>
+              <div>
+                <p className="font-semibold text-black">কর্পোরেট অফিস</p>
+                <p>
+                  ১৬ টাওয়ার হ্যামলেট, ৩য়, ৭ম, ৮ম, ১১তম ও ১৪তম তলা
+                  <br />
+                  কামাল আতাতুর্ক অ্যাভিনিউ, বনানী
+                  <br />
+                  ঢাকা-১২১৩, বাংলাদেশ
+                </p>
+              </div>
               <a href="tel:+8802226603352" className="flex items-center gap-2 hover:text-red-700">
                 <PiPhoneDisconnect aria-hidden="true" /> ০২-২২৬৬০৩৩৫২
               </a>
