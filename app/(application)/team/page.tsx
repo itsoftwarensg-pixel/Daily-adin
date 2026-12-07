@@ -80,7 +80,7 @@ export default function TeamPage() {
             <TeamCard key={role} name={name} role={role} photo={photo} />
           ))}
           {/* <TeamCard name="ইউসুফ আলী" role="প্রকাশক" photo="/images/team-usuf-ali.webp" fillPortrait /> */}
-          <TeamCard name="ইউসুফ আলী খান" role="প্রকাশক" photo="/images/team-usuf-ali.webp" fillPortrait />
+          {/* Previously duplicated the publisher already rendered from editorialTeam. */}
         </ul>
 
         {/* Previous sample newsroom and IT sections
