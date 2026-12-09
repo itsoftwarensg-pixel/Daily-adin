@@ -24,6 +24,7 @@ import { FaBars } from "react-icons/fa6";
 import { AiOutlineClose, AiOutlineHome } from "react-icons/ai";
 import { FiSearch } from "react-icons/fi";
 import { NavbarMenuItem } from "@/lib/types/common.types";
+import { childMenuHref, MORE_MENU_HREF } from "./menu-order";
 import { AJKER_PATRIKA_PAGE } from "@/lib/config/constant";
 
 const socialLinks = [
@@ -33,7 +34,7 @@ const socialLinks = [
 ];
 
 // Utility links previously used text-sm and an 8-unit minimum height.
-const utilityLinkClass = "inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded px-2 text-lg font-semibold leading-snug text-slate-900 hover:bg-red-50 hover:text-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-700";
+const utilityLinkClass = "inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded px-2 text-lg font-bold leading-snug text-slate-950 hover:bg-red-50 hover:text-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-700";
 
 // Props
 interface Props {
@@ -123,7 +124,7 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
               href="https://northsouthgroup.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="block px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-700"
+              className="north-south-card group mx-auto flex max-w-[310px] flex-col items-center rounded-lg border border-emerald-200 bg-gradient-to-b from-white to-emerald-50 px-3 py-1.5 text-center hover:border-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
             >
           <ImageWithFallback
             src={northSouthGroupLogo}
@@ -132,8 +133,17 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
             alt="North South Group"
             unoptimized
             priority
-            className="masthead-logo-motion masthead-logo-motion-delayed h-auto w-full max-w-[360px] object-contain"
+            className="north-south-card-logo h-[72px] w-full max-w-[270px] mix-blend-multiply object-cover"
           />
+            {/* Previous tagline: প্লট বিক্রয় · স্বপ্নের আবাসন গড়ুন */}
+            {/* The tagline previously sat in its own outlined box. */}
+            <span className="north-south-card-tagline hidden w-full border-t border-emerald-200 pt-1 text-base font-semibold leading-snug text-emerald-950 lg:block">
+              স্বপ্নের আবাসনের নিরাপদ ঠিকানা
+            </span>
+            <span className="hidden items-center gap-1 text-sm font-semibold text-emerald-800 group-hover:underline lg:inline-flex">
+              বিস্তারিত জানতে
+              <span aria-hidden="true" className="north-south-card-arrow inline-block">↗</span>
+            </span>
           </Link>
           {/* <p className="text-[18px] text-center font-normal">{todayDate}</p> */}
         </div>
@@ -173,13 +183,16 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
           {/* The previous card was up to 365px wide and sized its height to the content. */}
           {/* The sponsor tile previously used a 122px minimum height and a 90px logo panel. */}
           {/* The previous desktop card gave most of its width to the text. */}
-          <Link href="https://www.titanicbay.com/" target="_blank" rel="noopener noreferrer" className="group grid min-h-[108px] w-full max-w-[365px] grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] items-center gap-3 border border-slate-200 border-t-2 border-t-teal-800 bg-[#f8faf9] px-3 py-2 hover:border-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700 motion-safe:transition-shadow hover:shadow-sm lg:col-start-3 lg:row-start-1 lg:justify-self-end xl:grid-cols-[minmax(0,142px)_minmax(0,1fr)]">
-            <span className="grid min-h-[78px] place-items-center overflow-hidden bg-white">
+          {/* Previous design used a square slate card and a separate white logo panel. */}
+          {/* The previous card was up to 365px wide with a 124px minimum height. */}
+          <Link href="https://www.titanicbay.com/" target="_blank" rel="noopener noreferrer" className="group grid min-h-[100px] w-full max-w-[310px] grid-cols-[minmax(0,0.72fr)_minmax(0,1fr)] items-center gap-2 rounded-lg border border-teal-200 bg-gradient-to-b from-white to-teal-50 px-2.5 py-1.5 hover:border-teal-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700 motion-safe:transition-shadow hover:shadow-sm lg:col-start-3 lg:row-start-1 lg:justify-self-center">
+            <span className="grid min-h-[72px] place-items-center overflow-hidden mix-blend-multiply">
               <ImageWithFallback src={topbarLogo} alt="Titanic Bay" width={142} height={60} sizes="142px" unoptimized priority className="masthead-titanic-spin h-auto w-full object-contain" />
             </span>
-            <span className="border-l border-slate-200 pl-3 xl:pl-4">
-              <span className="block text-base font-bold leading-snug text-slate-900">হোটেল ও রিসোর্টে মালিকানার সুযোগ</span>
-              <span className="mt-1 block text-sm leading-snug text-slate-700">একক ও যৌথ মালিকানা, স্যুট ও ভিলায় থাকার সুবিধা এবং পরিশোধের নিয়ম।</span>
+            <span className="border-l border-teal-200 pl-3">
+              <span className="block text-base font-bold leading-snug text-teal-950">হোটেল ও রিসোর্টে মালিকানার সুযোগ</span>
+              {/* Previous description also listed stay benefits and payment terms. */}
+              <span className="mt-1 block text-sm leading-snug text-slate-700">একক ও যৌথ মালিকানা, স্যুট ও ভিলা।</span>
               <span className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-teal-800">
                 বিস্তারিত দেখুন
                 <span aria-hidden="true" className="inline-block motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1">→</span>
@@ -190,9 +203,16 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
           {/* The utility strip previously aligned its contents to the right. */}
           {/* The previous strip wrapped and displayed the date in a gray box. */}
           {/* The previous utility row used a 24px right inset only on extra-wide screens. */}
-          <div className="col-span-3 flex items-center justify-center gap-2 whitespace-nowrap border-y border-red-100 bg-[#fff9f7] px-3 py-1 xl:gap-4">
-            <div className="flex min-w-0 items-center gap-1">
-              <p className="mr-2 border-r border-red-200 pr-3 text-base font-semibold leading-snug text-slate-900 xl:mr-3 xl:pr-5 xl:text-lg">{todayDate}</p>
+          {/* Previously the date and utility links were centered as a single compact group. */}
+          {/* The date previously shared a growing wrapper with the first utility link. */}
+          {/* Previous utility strip used a full-width pale red background and a left date rule. */}
+          {/* The previous strip had a rounded panel and a separate date box. */}
+          <div className="col-span-3 flex items-center justify-between gap-4 whitespace-nowrap border-t border-slate-200 bg-slate-50 px-3 py-1 xl:px-4">
+            <p className="flex items-center gap-2 text-base font-semibold leading-snug text-slate-900">
+              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-red-700" />
+              {todayDate}
+            </p>
+            <div className="flex shrink-0 items-center gap-1 divide-x divide-slate-200 xl:gap-2">
               <Link
                 href={`/${AJKER_PATRIKA_PAGE.slug}`}
                 className={utilityLinkClass}
@@ -200,8 +220,6 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
                 <RiNewspaperLine size={16} aria-hidden="true" className="text-red-700" />
                 আজকের পত্রিকা
               </Link>
-            </div>
-
             <Link
               href={"https://epaper.dailyadin.com/"}
               target="_blank"
@@ -229,6 +247,7 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
               </button>
 
               {openSocialMediaDropdown && <SocialMediaDropdown />}
+            </div>
             </div>
           </div>
 
@@ -332,7 +351,13 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
                           className={`px-4 py-3 font-medium hover:bg-gray-100 transition-colors hover:text-red-500
       ${item.children ? "w-[85%]" : "w-full"}
     `}
-                          onClick={() => setMobileMenuOpen(false)}
+                          aria-expanded={item.href === MORE_MENU_HREF ? isOpen : undefined}
+                          onClick={(event) => {
+                            if (item.href === MORE_MENU_HREF) {
+                              event.preventDefault();
+                              toggleSubmenu(index);
+                            } else setMobileMenuOpen(false);
+                          }}
                         >
                           {item.text}
                         </Link>
@@ -375,7 +400,7 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
                             return (
                               <Link
                                 key={i}
-                                href={item.isMegaMenu ? `/${child.href}` : href}
+                                href={item.isMegaMenu ? childMenuHref(item, child) : href}
                                 onClick={() => setMobileMenuOpen(false)}
                                 className="block px-4 py-2 text-gray-600
                                  hover:text-red-500 hover:bg-gray-100

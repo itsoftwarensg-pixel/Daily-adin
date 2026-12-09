@@ -1,3 +1,5 @@
+export const digitalLead = { name: "সাইফুল ইসলাম", role: "হেড অব ডিজিটাল", photo: "/images/team-saiful-islam.jpg" };
+
 export const teamDepartments = [
   {
     id: "editorial",
@@ -5,7 +7,7 @@ export const teamDepartments = [
     members: [
       // { name: "খন্দকার মোজাম্মেল হক", role: "নির্বাহী সম্পাদক" },
       { name: "মাহবুব কবীর", role: "উপ-সম্পাদক (বার্তা)" },
-      { name: "মো. শহীদ রানা", role: "ব্যবস্থাপনা সম্পাদক" },
+      // { name: "মো. শহীদ রানা", role: "ব্যবস্থাপনা সম্পাদক" },
       { name: "মো. মোজাম্মেল হক (অচিন্ত্য চয়ন)", role: "পরিকল্পনা সম্পাদক" },
     ],
   },
@@ -53,7 +55,8 @@ export const teamDepartments = [
       { name: "মো. শরীফ আহমেদ", role: "জ্যেষ্ঠ সহ-সম্পাদক", photo: "/images/team-sharif-ahamed.jpg" },
       { name: "মো. কাওছার আল হাবিব", role: "সহ-সম্পাদক", photo: "/images/team-kowsar-al-habib.jpg" },
       { name: "মো. সাজ্জাদে হোসাইন", role: "সহ-সম্পাদক" },
-      { name: "আ ন ম মাহবুব হাসান", role: "সহ-সম্পাদক" },
+      // { name: "আ ন ম মাহবুব হাসান", role: "সহ-সম্পাদক" },
+      { name: "আ ন ম মাহবুব হাসান", role: "সহ-সম্পাদক", photo: "/images/team-mahbub-hasan.jpg", portraitClassName: "object-cover origin-[68%_28%] scale-[2.1]" },
       { name: "ইনজামামুল হক চৌধুরী", role: "সহ-সম্পাদক" },
       { name: "সোনিয়া আক্তার", role: "সহ-সম্পাদক" },
     ],
@@ -62,7 +65,7 @@ export const teamDepartments = [
     id: "multimedia",
     title: "মাল্টিমিডিয়া",
     members: [
-      { name: "সাইফুল ইসলাম", role: "হেড অব ডিজিটাল", photo: "/images/team-saiful-islam.jpg" },
+      // The digital lead previously appeared in the multimedia roster.
       { name: "মো. শাহীনুর আলম শাহীন", role: "অনুষ্ঠান প্রধান" },
       { name: "মো. নাঈম উদ্দিন", role: "বিভাগীয় সমন্বয়ক" },
       { name: "মো. আলী আজম", role: "যুগ্ম বার্তা সম্পাদক (মাল্টিমিডিয়া)", photo: "/images/team-ali-azam.jpg" },
@@ -76,7 +79,7 @@ export const teamDepartments = [
       { name: "মো. আলা উদ্দিন", role: "মোজো রিপোর্টার" },
       { name: "বিপুল আহমেদ বিশাল", role: "মোজো রিপোর্টার" },
       { name: "আল আমীন", role: "মোজো রিপোর্টার", photo: "/images/team-al-amin-reporter.jpg" },
-      { name: "মো. শোভন চৌধুরী", role: "মোজো রিপোর্টার" },
+      // { name: "মো. শোভন চৌধুরী", role: "মোজো রিপোর্টার" },
       { name: "সুজন রায়", role: "নিউজ প্রেজেন্টার" },
       { name: "সাফাত বিন ফরিদ সেফা", role: "ভয়েজ এডিটর" },
       { name: "মো. কামাল হোসেন", role: "ক্যমেরাপারসন", photo: "/images/team-kamal-hossain-videographer.jpg" },
@@ -108,7 +111,8 @@ export const teamDepartments = [
   },
   {
     id: "it",
-    title: "আইটি ও গ্রাফিক্স বিভাগ",
+    // Previous title: আইটি ও গ্রাফিক্স বিভাগ
+    title: "আইটি বিভাগ",
     members: [
       // { name: "মো. রায়হান রেজা", role: "সিনিয়র আইটি অফিসার" },
       // Previous designation: সিনিয়র আইটি অফিসার
@@ -124,11 +128,18 @@ export const teamDepartments = [
       // Previous wider crop: /images/team-joy-krisno-ray-passport-original.png
       // Joy's portrait previously used the default contain fit.
       { name: "জয় কৃষ্ণ রায়", role: "সফটওয়্যার ইঞ্জিনিয়ার", photo: "/images/team-joy-krisno-ray-passport-close.png", fillPortrait: true },
-      { name: "মো. তসলিম উদ্দিন তুষার", role: "গ্রাফিক্স ডিজাইনার", photo: "/images/team-toslim-uddin-tushar.jpg" },
-      { name: "মো. আলমগীর হোসেন", role: "গ্রাফিক্স ডিজাইনার" },
-      { name: "উবায়েদুল হক", role: "গ্রাফিক্স ডিজাইনার", photo: "/images/team-obaidul-haque.jpg" },
       { name: "মো. শাকিল হোসেন", role: "কম্পিউটার অপারেটর", photo: "/images/team-sakil-hossain.jpg" },
       { name: "মো. রাকিবুল হক", role: "কম্পিউটার অপারেটর", photo: "/images/team-rakibul-haque.jpg" },
+    ],
+  },
+  {
+    id: "graphics-makeup",
+    title: "গ্রাফিক্স ও মেকআপ বিভাগ",
+    members: [
+      // { name: "মো. আলমগীর হোসেন", role: "গ্রাফিক্স ডিজাইনার" },
+      { name: "মো. আলমগীর হোসেন", role: "ইনচার্জ, গ্রাফিক্স ও মেকআপ", photo: "/images/team-alamgir-hossain.jpg" },
+      { name: "মো. তসলিম উদ্দিন তুষার", role: "গ্রাফিক্স ডিজাইনার", photo: "/images/team-toslim-uddin-tushar.jpg" },
+      { name: "উবায়েদুল হক", role: "গ্রাফিক্স ডিজাইনার", photo: "/images/team-obaidul-haque.jpg" },
     ],
   },
   {

@@ -3,7 +3,7 @@ import Image from "next/image";
 import { FaUser } from "react-icons/fa6";
 import Container from "@/lib/components/common/container";
 import { editorialTeam } from "@/lib/components/layout/footer/editorial-team";
-import { teamDepartments } from "./team-departments";
+import { digitalLead, teamDepartments } from "./team-departments";
 
 export const metadata: Metadata = { title: "আমরা | দৈনিক এদিন" };
 
@@ -24,7 +24,7 @@ const itTeam: TeamMember[] = [
 
 type TeamMember = { name: string; role: string; photo?: string };
 
-function TeamCard({ name, role, photo, fillPortrait = false }: TeamMember & { fillPortrait?: boolean }) {
+function TeamCard({ name, role, photo, fillPortrait = false, portraitClassName }: TeamMember & { fillPortrait?: boolean; portraitClassName?: string }) {
   return (
     <li className="overflow-hidden rounded border border-dashed border-red-500 bg-white text-center text-black">
       {/* Previous portrait frame was 96px on mobile and 120px on wider screens. */}
@@ -34,7 +34,8 @@ function TeamCard({ name, role, photo, fillPortrait = false }: TeamMember & { fi
           {photo ? (
             // Previously the image used the default centered crop.
             // The previous crop filled the circle for every portrait.
-            <Image src={photo} alt="" fill sizes="(min-width: 640px) 152px, 120px" className={fillPortrait ? "object-cover object-[center_30%]" : "bg-white object-contain"} />
+            // Previously all portraits used one of the two shared fits.
+            <Image src={photo} alt="" fill sizes={portraitClassName ? "(min-width: 640px) 320px, 252px" : "(min-width: 640px) 152px, 120px"} className={portraitClassName ?? (fillPortrait ? "object-cover object-[center_30%]" : "bg-white object-contain")} />
           ) : (
             <FaUser aria-hidden="true" className="h-8 w-8 text-red-700" />
           )}
@@ -55,11 +56,13 @@ const departmentGrid = "grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4";
 function Department({ id, title, members, nested = false }: (typeof teamDepartments)[number] & { nested?: boolean }) {
   const Heading = nested ? "h3" : "h2";
   const visibleMembers = members.filter(({ name }) => !editorialTeam.some((editor) => editor.name === name));
+  const editorial = id === "editorial";
 
   return (
     <section id={`team-${id}`} className="mt-10 scroll-mt-24" aria-labelledby={`team-${id}-heading`}>
       <Heading id={`team-${id}-heading`} className={headingClass}>{title}</Heading>
-      <ul className={departmentGrid}>
+      {/* Previously the editorial cards occupied the first two tracks of the full-width grid. */}
+      <ul className={editorial ? "mx-auto grid max-w-[528px] grid-cols-2 gap-3 sm:gap-6" : departmentGrid}>
         {visibleMembers.map((member) => <TeamCard key={member.name} {...member} />)}
       </ul>
     </section>
@@ -116,6 +119,9 @@ export default function TeamPage() {
           return (
             <section key="digital" id="team-digital" className="mt-10 scroll-mt-24 border-t border-red-100 pt-5" aria-labelledby="team-digital-heading">
               <h2 id="team-digital-heading" className={headingClass}>ডিজিটাল বিভাগ</h2>
+              <ul className="mx-auto grid max-w-[250px]">
+                <TeamCard {...digitalLead} />
+              </ul>
               {digitalDepartments.map((item) => <Department key={item.id} {...item} nested />)}
             </section>
           );

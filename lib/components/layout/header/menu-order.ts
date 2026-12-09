@@ -1,6 +1,18 @@
 import type { NavbarMenuItem } from "@/lib/types/common.types";
 
-const mainOrder = ["latest", "national", "politics", "international", "country", "sports", "entertainment", "videos"];
+// Previously the primary menu went directly from entertainment to videos.
+const mainOrder = ["latest", "national", "politics", "international", "country", "sports", "entertainment", "literature", "lifestyle", "videos"];
+const menuLabels: Record<string, string> = {
+  latest: "সর্বশেষ", national: "জাতীয়", politics: "রাজনীতি", international: "আন্তর্জাতিক",
+  country: "সারাদেশ", sports: "খেলা", entertainment: "বিনোদন",
+  literature: "শিল্প ও সাহিত্য", lifestyle: "লাইফস্টাইল", videos: "ভিডিও ঘর",
+};
+export const MORE_MENU_HREF = "#more-categories";
+
+export function childMenuHref(parent: NavbarMenuItem, child: NavbarMenuItem) {
+  if (child.isCat || child.href.startsWith("/") || /^https?:\/\//i.test(child.href)) return child.href;
+  return parent.isMegaMenu ? `/${child.href}` : `${parent.href.replace(/\/$/, "")}/${child.href}`;
+}
 
 const subsectionOrders: Record<string, string[]> = {
   international: ["asia", "europe", "africa", "usa", "others", "south-america", "india", "pakistan", "china", "middle-east"],
@@ -29,9 +41,29 @@ export function orderHeaderMenus(menus: NavbarMenuItem[] | null) {
   if (!prepared.some((item) => slug(item.href) === "latest")) {
     prepared.push({ text: "সর্বশেষ", href: "/latest" });
   }
+  for (const category of ["literature", "lifestyle"]) {
+    if (prepared.some((item) => slug(item.href) === category)) continue;
+    const group = prepared.find((item) => item.children?.some((child) => slug(child.href) === category));
+    const child = group?.children?.find((item) => slug(item.href) === category);
+    if (group && child) prepared.push({ ...child, href: childMenuHref(group, child) });
+  }
   if (!prepared.some((item) => slug(item.href) === "videos")) {
     const videos = prepared.flatMap((item) => item.children ?? []).find((item) => slug(item.href) === "videos");
     prepared.push({ text: videos?.text ?? "ভিডিও ঘর", href: "/videos" });
   }
-  return prioritize(prepared, mainOrder, (item) => slug(item.href));
+  // Previously all categories were rendered at the top level after sorting.
+  const primary = prioritize(prepared.filter((item) => mainOrder.includes(slug(item.href))), mainOrder, (item) => slug(item.href))
+    .map((item) => ({ ...item, text: menuLabels[slug(item.href)] }));
+  const more = new Map<string, NavbarMenuItem>();
+  const primaryLinks = new Set(primary.map((item) => slug(item.href)));
+  for (const item of prepared) {
+    if (primaryLinks.has(slug(item.href))) continue;
+    if (!item.isMegaMenu || item.href !== "/") more.set(item.href, { text: item.text, href: item.href, isCat: true });
+    for (const child of item.children ?? []) {
+      const href = childMenuHref(item, child);
+      if (primary.some((entry) => entry.href === href)) continue;
+      more.set(href, { text: item.isMegaMenu ? child.text : `${item.text} · ${child.text}`, href, isCat: true });
+    }
+  }
+  return more.size ? [...primary, { text: "আরও", href: MORE_MENU_HREF, isMegaMenu: true, children: [...more.values()] }] : primary;
 }

@@ -4,18 +4,19 @@ import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import adinLogo from "@/public/logo.png";
-import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { FiSearch, FiX } from "react-icons/fi";
 // import { AiOutlineHome } from "react-icons/ai";
 import { NavbarMenuItem } from "@/lib/types/common.types";
 import { IoIosArrowDown } from "react-icons/io";
+import { childMenuHref, MORE_MENU_HREF } from "./menu-order";
 
 interface Props {
   menus: NavbarMenuItem[];
 }
 
 const Navbar = ({ menus }: Props) => {
-  const router = useRouter();
+  const pathname = usePathname();
   const searchRef = useRef<HTMLDivElement>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -89,27 +90,40 @@ const Navbar = ({ menus }: Props) => {
             <Image src={adinLogo} alt="" width={68} height={32} sizes="68px" className="h-auto w-[68px] object-contain" />
           </Link>
         )}
-        <div ref={searchRef} className="relative flex min-w-0 flex-1 items-stretch pr-2">
+        {/* Dropdowns previously closed as soon as the pointer left an individual tab. */}
+        <div ref={searchRef} className="relative flex min-w-0 flex-1 items-stretch pr-2" onMouseLeave={() => setOpenDropdown(null)}>
           {/* The previous single row hid items after the seventh or tenth at narrower desktop sizes. */}
+          {/* Previously the links occupied only the left side of the row. */}
           {!searchOpen ? (
-            <div className="flex w-full flex-nowrap items-stretch gap-2.5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] 2xl:gap-4 [&::-webkit-scrollbar]:hidden">
+            <div className="flex w-full flex-nowrap items-stretch justify-between gap-2 overflow-x-auto whitespace-nowrap [scrollbar-width:none] lg:gap-3 [&::-webkit-scrollbar]:hidden">
               {/* <Link href="/" className="text-[18px] font-semibold text-black"><AiOutlineHome /></Link> */}
               {menus &&
                 menus.length > 0 &&
                 menus.map((item, index) => (
                   <div
                     key={index}
-                    className="flex shrink-0 flex-col justify-center"
+                    className="flex flex-1 shrink-0 basis-auto flex-col justify-center"
                     onMouseEnter={() =>
-                      item.children && setOpenDropdown(item.text)
+                      setOpenDropdown(item.children ? item.text : null)
                     }
-                    onMouseLeave={() => item.children && setOpenDropdown(null)}
+                    onBlur={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget)) setOpenDropdown(null);
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === "Escape") setOpenDropdown(null);
+                    }}
                   >
                     <Link
                       href={item.href ?? "#"}
+                      aria-expanded={item.href === MORE_MENU_HREF ? openDropdown === item.text : undefined}
+                      onClick={item.href === MORE_MENU_HREF ? (event) => {
+                        event.preventDefault();
+                        setOpenDropdown(item.text);
+                      } : undefined}
                       // Previous: visible menu links used Next.js' default prefetch.
                       prefetch={false}
-                      className={`flex min-h-11 items-center gap-1 border-b-2 border-transparent text-base font-semibold hover:border-red-700 hover:text-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-red-700 ${item.href === "/latest" ? "text-red-800" : "text-slate-950"}`}
+                      aria-current={pathname === item.href ? "page" : undefined}
+                      className={`flex min-h-11 items-center justify-center gap-1.5 border-b-2 px-2 text-base font-semibold hover:border-red-300 hover:bg-slate-50 hover:text-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-red-700 ${pathname === item.href || openDropdown === item.text ? "border-red-700 text-red-800" : "border-transparent text-slate-900"}`}
                     >
                       {item.text}
                       {item.children && (
@@ -142,16 +156,20 @@ const Navbar = ({ menus }: Props) => {
                         </div>
                       )}
 
+                    {/* The right-aligned panel previously sat away from its trigger. */}
                     {item.isMegaMenu &&
                       item.children &&
                       openDropdown === item.text && (
-                        <div className="absolute right-0 top-full z-50 w-[600px] max-w-full">
-                          <div className="grid grid-cols-3 bg-[#F4F4F4] rounded-md shadow-md z-50 overflow-hidden py-2">
+                        <div className="absolute inset-x-0 top-full z-50 max-h-[65vh] overflow-y-auto rounded-b-lg border border-slate-200 border-t-2 border-t-red-700 bg-white p-3 shadow-lg">
+                          {/* Previous links used small text and a tighter grid gap. */}
+                          <div className="grid grid-cols-2 gap-x-4 gap-y-1 lg:grid-cols-3 xl:grid-cols-4">
                             {item.children.map((child) => (
                               <Link
-                                key={child.text}
-                                href={`/${child.href}`}
-                                className="block px-5 py-2 hover:bg-red-100 hover:text-red-600 font-medium"
+                              key={child.href}
+                              href={childMenuHref(item, child)}
+                              prefetch={false}
+                                onClick={() => setOpenDropdown(null)}
+                                className="flex min-h-11 items-center whitespace-normal rounded-md px-3 py-2 text-base font-semibold leading-relaxed text-slate-900 hover:bg-red-50 hover:text-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-700"
                               >
                                 {child.text}
                               </Link>
