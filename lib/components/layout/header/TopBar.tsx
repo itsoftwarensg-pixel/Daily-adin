@@ -99,6 +99,23 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
     };
   }, [mobileMenuOpen]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMobileMenuOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      desktop.removeEventListener("change", closeOnDesktop);
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [mobileMenuOpen]);
+
   return (
     <div className="w-full bg-white pb-2 md:pb-0 print:border-b-[#d4d4d4] print:border-b print:border-dashed border-b-red-500 border-b-2 md:border-none">
       {/* Previous masthead used a fixed 40px gap from medium screens upward. */}
@@ -106,7 +123,7 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
       <div className="z-50 flex items-center justify-between gap-2 md:gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-x-8 lg:gap-y-3 lg:border-t-2 lg:border-red-700 lg:pt-3 print:!flex print:justify-center">
         <Link
           href={"/"}
-          className="relative overflow-hidden shrink-0 w-24 h-12 md:w-52 md:h-28 lg:col-start-2 lg:row-start-1 xl:w-[360px] xl:h-[170px]"
+          className="relative w-28 shrink-0 overflow-hidden sm:w-40 md:w-44 lg:col-start-2 lg:row-start-1 lg:w-52 xl:h-[170px] xl:w-[360px]"
         >
           <ImageWithFallback
             src={logo}
@@ -149,12 +166,12 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
         </div>
 
         {/* Titanic Bay previously appeared as a bare image on mobile. */}
-        <Link href="https://www.titanicbay.com/" target="_blank" rel="noopener noreferrer" className="flex min-w-0 items-center gap-2 border border-slate-200 bg-white px-2 py-1 hover:border-teal-600 md:hidden print:hidden" aria-label="Titanic Bay Hotel & Resort">
+        <Link href="https://www.titanicbay.com/" target="_blank" rel="noopener noreferrer" className="flex min-w-0 items-center rounded-md border border-teal-200 bg-teal-50/40 px-1.5 py-1 hover:border-teal-600 lg:hidden print:hidden" aria-label="Titanic Bay Hotel & Resort">
           <ImageWithFallback src={topbarLogo} alt="Titanic Bay" width={120} height={50} unoptimized priority className="masthead-titanic-spin h-auto w-[90px] sm:w-[120px] object-contain" />
           <span className="hidden border-l border-slate-200 pl-2 text-sm font-semibold text-teal-900 sm:block">হোটেল ও রিসোর্ট</span>
         </Link>
 
-        <div className="flex shrink-0 items-center gap-0 sm:gap-4 md:hidden print:hidden">
+        <div className="flex shrink-0 items-center gap-0 sm:gap-2 lg:hidden print:hidden">
           <Link
             href="/search"
             aria-label="অনুসন্ধান"
@@ -164,6 +181,8 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
           </Link>
           <button
             aria-label={mobileMenuOpen ? "মেনু বন্ধ করুন" : "মেনু খুলুন"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls={mobileMenuOpen ? "mobile-category-menu" : undefined}
             className="flex h-10 w-10 items-center justify-center"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
@@ -312,7 +331,7 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
 
       {/* Mobile menu */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 flex print:hidden">
+        <div className="fixed inset-0 z-50 flex lg:hidden print:hidden">
           {/* Overlay */}
           <div
             className="flex-1 bg-black/30"
@@ -320,7 +339,7 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
           />
 
           {/* Drawer */}
-          <div className="md:hidden bg-white shadow-lg h-screen w-80 overflow-y-auto pb-24">
+          <nav id="mobile-category-menu" aria-label="বিভাগসমূহ" className="h-dvh w-[min(20rem,90vw)] overflow-y-auto overscroll-contain bg-white pb-16 shadow-lg">
             {/* Header */}
             <div className="sticky top-0 bg-gray-100 px-4 py-4 flex justify-between z-50">
               <Link
@@ -330,7 +349,7 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
               >
                 <AiOutlineHome />
               </Link>
-              <button onClick={() => setMobileMenuOpen(false)}>
+              <button type="button" aria-label="মেনু বন্ধ করুন" onClick={() => setMobileMenuOpen(false)}>
                 <AiOutlineClose size={24} />
               </button>
             </div>
@@ -416,7 +435,7 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
                   );
                 })}
             </div>
-          </div>
+          </nav>
         </div>
       )}
     </div>
