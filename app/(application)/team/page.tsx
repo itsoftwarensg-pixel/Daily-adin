@@ -24,7 +24,7 @@ const itTeam: TeamMember[] = [
 
 type TeamMember = { name: string; role: string; photo?: string };
 
-function TeamCard({ name, role, photo, fillPortrait = false, portraitClassName }: TeamMember & { fillPortrait?: boolean; portraitClassName?: string }) {
+function TeamCard({ name, role, photo, fillPortrait = true, portraitClassName }: TeamMember & { fillPortrait?: boolean; portraitClassName?: string }) {
   return (
     <li className="overflow-hidden rounded border border-dashed border-red-500 bg-white text-center text-black">
       {/* Previous portrait frame was 96px on mobile and 120px on wider screens. */}
@@ -62,7 +62,9 @@ function Department({ id, title, members, nested = false }: (typeof teamDepartme
     <section id={`team-${id}`} className="mt-10 scroll-mt-24" aria-labelledby={`team-${id}-heading`}>
       <Heading id={`team-${id}-heading`} className={headingClass}>{title}</Heading>
       {/* Previously the editorial cards occupied the first two tracks of the full-width grid. */}
-      <ul className={editorial ? "mx-auto grid max-w-[528px] grid-cols-2 gap-3 sm:gap-6" : departmentGrid}>
+      {/* Graphics previously used the shared four-column department grid. */}
+      <ul className={id === "graphics-makeup" ? "flex flex-wrap justify-center gap-3 sm:gap-6 [&>li]:w-[calc((100%-0.75rem)/2)] sm:[&>li]:w-[calc((100%-1.5rem)/2)] lg:[&>li]:w-[calc((100%-4.5rem)/4)]" : editorial ? "mx-auto grid max-w-[528px] grid-cols-2 gap-3 sm:gap-6" : departmentGrid}>
+        {/* Previously only reporting portraits filled their frames by default. */}
         {visibleMembers.map((member) => <TeamCard key={member.name} {...member} />)}
       </ul>
     </section>

@@ -16,9 +16,13 @@ import { orderSubsections } from "@/lib/components/layout/header/menu-order";
 // Define the props type
 interface Props {
   category: Category;
+  activeSectionPath?: string;
+  sectionLinks?: Pick<NonNullable<Category["subcategories"]>[number], "name" | "full_url" | "alias">[];
 }
 
-const CategoryIndex = ({ category }: Props) => {
+const CategoryIndex = ({ category, sectionLinks = category.subcategories, activeSectionPath }: Props) => {
+  const activeSection = sectionLinks?.find((section) => section.full_url === activeSectionPath);
+
   // Retrieve IDs of position contents to exclude them from LoadMoreContent
   const positionContents = category?.position_contents || [];
   const positionContentsIds: number[] = positionContents.map((item) => item.id); // Retrieve IDs of position contents. Array
@@ -29,27 +33,32 @@ const CategoryIndex = ({ category }: Props) => {
         <div className="my-6">
           <div className="flex items-center gap-2">
             <Link
-              href={`${category.full_url}`}
+              href={activeSection ? "/national" : category.full_url}
               className="text-2xl border-l-4 border-red-500 text-red-500 font-bold flex gap-2 items-center"
             >
-              <span className="pl-4">{category.name}</span>
+              {/* Previously the heading always displayed the current category. */}
+              <span className="pl-4">{activeSection ? "জাতীয়" : category.name}</span>
               <IoIosArrowForward />
             </Link>
+            {activeSection && (
+              <span className="text-xl font-bold text-red-600">{category.name}</span>
+            )}
           </div>
           <div className="border-b pb-2 mt-2 mb-0 pl-[22px] overflow-x-auto">
             {category &&
-              category.subcategories &&
-              category.subcategories.length > 0 && (
+              sectionLinks &&
+              sectionLinks.length > 0 && (
                 <ul className="flex gap-4 whitespace-nowrap">
                   {/* Previously mapped category.subcategories in API order. */}
-                  {orderSubsections(category.full_url, category.subcategories, (subCat) => subCat.alias).map((subCat, index) => (
+                  {orderSubsections(category.full_url, sectionLinks, (subCat) => subCat.alias).map((subCat, index) => (
                     <li
                       key={index}
                       className="pr-4 border-r shrink-0 last:border-r-0"
                     >
                       <Link
                         href={subCat.full_url}
-                        className="text-gray-700 hover:text-blue-700 font-semibold"
+                        aria-current={subCat === activeSection ? "page" : undefined}
+                        className={`font-semibold hover:text-blue-700 ${subCat === activeSection ? "text-blue-700" : "text-gray-700"}`}
                       >
                         {subCat.name}
                       </Link>

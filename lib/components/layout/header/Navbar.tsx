@@ -79,7 +79,7 @@ const Navbar = ({ menus }: Props) => {
 
   return (
     <div className="w-full flex flex-col items-start justify-between gap-3 print:hidden">
-      <div className="w-full h-full flex items-stretch justify-between bg-white">
+      <div className="w-full h-full flex items-stretch justify-between bg-slate-50">
         {showCompactLogo && (
           <Link
             href="/"
@@ -123,7 +123,7 @@ const Navbar = ({ menus }: Props) => {
                       // Previous: visible menu links used Next.js' default prefetch.
                       prefetch={false}
                       aria-current={pathname === item.href ? "page" : undefined}
-                      className={`flex min-h-11 items-center justify-center gap-1.5 border-b-2 px-2 text-base font-semibold hover:border-red-300 hover:bg-slate-50 hover:text-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-red-700 ${pathname === item.href || openDropdown === item.text ? "border-red-700 text-red-800" : "border-transparent text-slate-900"}`}
+                      className={`flex min-h-11 items-center justify-center gap-1.5 border-b-2 px-2 text-base font-bold hover:border-red-300 hover:bg-slate-100 hover:text-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-red-700 ${pathname === item.href || openDropdown === item.text ? "border-red-700 text-red-800" : "border-transparent text-slate-900"}`}
                     >
                       {item.text}
                       {item.children && (

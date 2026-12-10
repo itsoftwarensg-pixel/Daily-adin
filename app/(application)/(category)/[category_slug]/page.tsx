@@ -3,6 +3,8 @@ import CategoryPage from "@/lib/features/category";
 import { getCategoryBySlugAction } from "@/app/actions/category";
 import { BreadcrumbSchema } from "@/lib/components/seo/schemas";
 import { notFound } from "next/navigation";
+import { getMenuAction } from "@/app/actions/utils";
+import { childMenuHref } from "@/lib/components/layout/header/menu-order";
 import { SITE_CONFIG } from "@/lib/config/site-config";
 
 // Define the type for the params
@@ -65,6 +67,17 @@ const CategorySlugPage = async ({ params }: Params) => {
     notFound();
   }
 
+  // Previously the menu fallback only applied to /national.
+  const isNationalSection = ["national", "capital-city", "special-report"].includes(category_slug);
+  const nationalMenu = isNationalSection && (category_slug !== "national" || !category.subcategories?.length)
+    ? (await getMenuAction())?.find((item) => item.href === "/national")
+    : undefined;
+  const sectionLinks = nationalMenu?.children?.map((child) => ({
+    name: child.text,
+    full_url: childMenuHref(nationalMenu, child),
+    alias: child.href,
+  }));
+
   return (
     <>
       <BreadcrumbSchema
@@ -73,7 +86,8 @@ const CategorySlugPage = async ({ params }: Params) => {
           { name: category.name, item: `/${category_slug}` },
         ]}
       />
-      <CategoryPage category={category} />
+      {/* <CategoryPage category={category} /> */}
+      <CategoryPage category={category} sectionLinks={sectionLinks} activeSectionPath={"/" + category_slug} />
     </>
   );
 };

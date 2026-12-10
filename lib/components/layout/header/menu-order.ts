@@ -53,7 +53,13 @@ export function orderHeaderMenus(menus: NavbarMenuItem[] | null) {
   }
   // Previously all categories were rendered at the top level after sorting.
   const primary = prioritize(prepared.filter((item) => mainOrder.includes(slug(item.href))), mainOrder, (item) => slug(item.href))
-    .map((item) => ({ ...item, text: menuLabels[slug(item.href)] }));
+    .map((item) => ({
+      ...item,
+      text: menuLabels[slug(item.href)],
+      // Category children previously appeared in header dropdowns.
+      // children: item.children,
+      children: ["lifestyle", "entertainment", "sports", "country", "national"].includes(slug(item.href)) ? undefined : item.children,
+    }));
   const more = new Map<string, NavbarMenuItem>();
   const primaryLinks = new Set(primary.map((item) => slug(item.href)));
   for (const item of prepared) {

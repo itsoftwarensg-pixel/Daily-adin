@@ -34,7 +34,7 @@ const socialLinks = [
 ];
 
 // Utility links previously used text-sm and an 8-unit minimum height.
-const utilityLinkClass = "inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded px-2 text-lg font-bold leading-snug text-slate-950 hover:bg-red-50 hover:text-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-700";
+const utilityLinkClass = "inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded px-2 text-lg font-normal leading-snug text-slate-950 hover:bg-red-50 hover:text-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-700";
 
 // Props
 interface Props {
@@ -226,9 +226,9 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
           {/* The date previously shared a growing wrapper with the first utility link. */}
           {/* Previous utility strip used a full-width pale red background and a left date rule. */}
           {/* The previous strip had a rounded panel and a separate date box. */}
-          <div className="col-span-3 flex items-center justify-between gap-4 whitespace-nowrap border-t border-slate-200 bg-slate-50 px-3 py-1 xl:px-4">
-            <p className="flex items-center gap-2 text-base font-semibold leading-snug text-slate-900">
-              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-red-700" />
+          <div className="col-span-3 flex items-center justify-between gap-4 whitespace-nowrap border-t border-slate-200 bg-white px-3 py-1 xl:px-4">
+            <p className="flex items-center gap-2 text-base font-normal leading-snug text-slate-900">
+              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-slate-500" />
               {todayDate}
             </p>
             <div className="flex shrink-0 items-center gap-1 divide-x divide-slate-200 xl:gap-2">
@@ -236,7 +236,7 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
                 href={`/${AJKER_PATRIKA_PAGE.slug}`}
                 className={utilityLinkClass}
               >
-                <RiNewspaperLine size={16} aria-hidden="true" className="text-red-700" />
+                <RiNewspaperLine size={16} aria-hidden="true" className="text-slate-700" />
                 আজকের পত্রিকা
               </Link>
             <Link
@@ -244,7 +244,7 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
               target="_blank"
               className={utilityLinkClass}
             >
-              <IoMdPaper size={16} aria-hidden="true" className="text-red-700" />
+              <IoMdPaper size={16} aria-hidden="true" className="text-slate-700" />
               ই-পেপার
             </Link>
 
@@ -260,7 +260,7 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
                 <IoIosShareAlt
                   size={16}
                   aria-hidden="true"
-                  className="text-red-700"
+                  className="text-slate-700"
                 />
                 সোশ্যাল মিডিয়া
               </button>
