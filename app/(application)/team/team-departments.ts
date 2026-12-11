@@ -16,15 +16,16 @@ export const teamDepartments = [
     title: "রিপোর্টিং বিভাগ",
     members: [
       { name: "মোহাম্মদ আকতার হোসেন", role: "প্রধান প্রতিবেদক", photo: "/images/team-mohammad-aktar-hossain.jpg" },
-      { name: "কামাল হোসেন বিপ্লব", role: "অপরাধ প্রধান", photo: "/images/team-kamal-hossain-biplob.jpg" },
-      { name: "মিফতাউল জান্নাতী সিনথিয়া", role: "নিজস্ব প্রতিবেদক", photo: "/images/team-miftaul-jannati-sinthia.jpg", fillPortrait: true },
       { name: "আপেল মাহমুদ", role: "বিশেষ প্রতিনিধি" },
-      { name: "মো. ইউসুফ আলী বাচ্চু", role: "বিশেষ প্রতিনিধি", photo: "/images/team-yusuf-ali-bachchu.jpg" },
       { name: "কামরুজ্জামান বাবলু", role: "বিশেষ প্রতিনিধি", photo: "/images/team-kamruzzaman-bablu.jpg" },
-      { name: "গাজী মোহাম্মদ ফয়সাল তনু", role: "জ্যেষ্ঠ প্রতিবেদক (ক্রীড়া)", photo: "/images/team-gazi-mohammad-faysal.jpg" },
+      { name: "মো. ইউসুফ আলী বাচ্চু", role: "বিশেষ প্রতিনিধি", photo: "/images/team-yusuf-ali-bachchu.jpg" },
       { name: "হাসান মাহমুদ রিপন", role: "জ্যেষ্ঠ প্রতিবেদক" },
       { name: "মুন্সী মোহাম্মদ বায়েজীদ", role: "জ্যেষ্ঠ নিজস্ব প্রতিবেদক" },
-      { name: "শাহাদাৎ হোসেন সুমন", role: "নিজস্ব প্রতিবেদক" },
+      // Previous designation: নিজস্ব প্রতিবেদক
+      { name: "মিফতাউল জান্নাতী সিনথিয়া", role: "নিজস্ব প্রতিবেদক (অর্থনীতি)", photo: "/images/team-miftaul-jannati-sinthia.jpg", fillPortrait: true },
+      // Previous designation: জ্যেষ্ঠ প্রতিবেদক (ক্রীড়া)
+      { name: "গাজী মোহাম্মদ ফয়সাল তনু", role: "ক্রীড়া প্রতিবেদক", photo: "/images/team-gazi-mohammad-faysal.jpg" },
+      { name: "সুমন্ত চক্রবর্তী", role: "আলোকচিত্রী", photo: "/images/team-sumanta-chakraborty.jpg" },
     ],
   },
   {
@@ -34,7 +35,7 @@ export const teamDepartments = [
       { name: "অশোকেশ রায়", role: "যুগ্ম বার্তা সম্পাদক" },
       { name: "রারজানা সুলতানা", role: "জ্যেষ্ঠ সহ-সম্পাদক", photo: "/images/team-rarzana-sultana.jpg" },
       { name: "মো. আব্দুর রহমান", role: "জ্যেষ্ঠ সহ-সম্পাদক", photo: "/images/team-abdur-rahman.jpg" },
-      { name: "সুমন্ত চক্রবর্তী", role: "আলোকচিত্রী", photo: "/images/team-sumanta-chakraborty.jpg" },
+      // সুমন্ত চক্রবর্তী was previously listed in the central desk.
       { name: "এস. আবির রায়হান বিজু", role: "সহ-সম্পাদক" },
       { name: "মো. আবু রেজা খাসনবীশ", role: "সম্পাদনা সহকারী", photo: "/images/team-abu-reza-khashnabish.jpg" },
     ],
@@ -71,13 +72,19 @@ export const teamDepartments = [
       { name: "মো. শাহীনুর আলম শাহীন", role: "অনুষ্ঠান প্রধান" },
       { name: "মো. নাঈম উদ্দিন", role: "বিভাগীয় সমন্বয়ক" },
       { name: "মো. আলী আজম", role: "যুগ্ম বার্তা সম্পাদক (মাল্টিমিডিয়া)", photo: "/images/team-ali-azam.jpg" },
+      // Previous designation: অপরাধ প্রধান
+      { name: "কামাল হোসেন বিপ্লব", role: "অপরাধ প্রধান (মাল্টিমিডিয়া)", photo: "/images/team-kamal-hossain-biplob.jpg" },
       { name: "নুসরাত জাহান অনন্যা", role: "নিউজরুম এডিটর (মাল্টিমিডিয়া)", photo: "/images/team-nusrat-jahan-ananya.jpg" },
-      { name: "শরীফ রানা", role: "এসইও", photo: "/images/team-sharif-rana.jpg" },
+      // Previous designation: এসইও
+      { name: "শরীফ রানা", role: "সিনিয়র এসইও এক্সিকিউটিভ", photo: "/images/team-sharif-rana.jpg" },
       { name: "আল- আমীন", role: "ভিডিও এডিটর" },
       { name: "মো. মাছালান রহমান", role: "ভিডিও এডিটর" },
-      { name: "মো. শাহীনুর রহমান (হিডেন আই)", role: "ভিডিও এডিটর" },
+      // { name: "মো. শাহীনুর রহমান (হিডেন আই)", role: "ভিডিও এডিটর" },
+      { name: "মো. শাহীনুর রহমান", role: "ভিডিও এডিটর" },
       { name: "মো. জাহিদ হাসান", role: "ভিডিও এডিটর" },
       { name: "আনোয়ার পারভেজ বিজয়", role: "শিক্ষানবীশ ভিডিও এডিটর", photo: "/images/team-anwar-parves-bijoy.jpg" },
+      { name: "আব্দুল্লাহ খান", role: "সিনিয়র মাল্টিমিডিয়া রিপোর্টার", photo: "/images/team-abdullah-khan.jpg" },
+      { name: "আতিকুল ইসলাম আতিক", role: "মাল্টিমিডিয়া রিপোর্টার" },
       { name: "মো. আলা উদ্দিন", role: "মোজো রিপোর্টার" },
       { name: "বিপুল আহমেদ বিশাল", role: "মোজো রিপোর্টার" },
       { name: "আল আমীন", role: "মোজো রিপোর্টার", photo: "/images/team-al-amin-reporter.jpg" },
