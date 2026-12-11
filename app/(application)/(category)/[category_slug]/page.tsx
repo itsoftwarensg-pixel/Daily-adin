@@ -4,6 +4,7 @@ import { getCategoryBySlugAction } from "@/app/actions/category";
 import { BreadcrumbSchema } from "@/lib/components/seo/schemas";
 import { notFound } from "next/navigation";
 import { getMenuAction } from "@/app/actions/utils";
+import type { NavbarMenuItem } from "@/lib/types/common.types";
 import { childMenuHref } from "@/lib/components/layout/header/menu-order";
 import { SITE_CONFIG } from "@/lib/config/site-config";
 
@@ -70,7 +71,7 @@ const CategorySlugPage = async ({ params }: Params) => {
   // Previously the menu fallback only applied to /national.
   const isNationalSection = ["national", "capital-city", "special-report"].includes(category_slug);
   const nationalMenu = isNationalSection && (category_slug !== "national" || !category.subcategories?.length)
-    ? (await getMenuAction())?.find((item) => item.href === "/national")
+    ? ((await getMenuAction()) as NavbarMenuItem[] | null)?.find((item) => item.href === "/national")
     : undefined;
   const sectionLinks = nationalMenu?.children?.map((child) => ({
     name: child.text,
