@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { FaUser } from "react-icons/fa6";
 import Container from "@/lib/components/common/container";
-import { editorialTeam } from "@/lib/components/layout/footer/editorial-team";
-import { digitalLead, teamDepartments } from "./team-departments";
+// Previously imported editorialTeam, digitalLead and teamDepartments from local files.
+import { apiRequest } from "@/lib/api/client";
+import { APIEndpoint } from "@/lib/api/api-endpoints";
 
 export const metadata: Metadata = { title: "আমরা | দৈনিক এদিন" };
 
@@ -22,7 +23,9 @@ const itTeam: TeamMember[] = [
 ];
 */
 
-type TeamMember = { name: string; role: string; photo?: string };
+type TeamMember = { id?: number; name: string; role: string; photo?: string; fillPortrait?: boolean; portraitClassName?: string };
+type TeamDepartment = { id: string; title: string; members: TeamMember[] };
+type TeamData = { leadership: TeamMember[]; digitalLead: TeamMember | null; departments: TeamDepartment[] };
 
 function TeamCard({ name, role, photo, fillPortrait = true, portraitClassName }: TeamMember & { fillPortrait?: boolean; portraitClassName?: string }) {
   return (
@@ -53,9 +56,10 @@ function TeamCard({ name, role, photo, fillPortrait = true, portraitClassName }:
 const headingClass = "mb-4 text-center text-xl font-bold text-black underline decoration-red-600 underline-offset-4";
 const departmentGrid = "grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4";
 
-function Department({ id, title, members, nested = false }: (typeof teamDepartments)[number] & { nested?: boolean }) {
+function Department({ id, title, members, nested = false, leadership }: TeamDepartment & { nested?: boolean; leadership: TeamMember[] }) {
   const Heading = nested ? "h3" : "h2";
-  const visibleMembers = members.filter(({ name }) => !editorialTeam.some((editor) => editor.name === name));
+  // Previously duplicated names were filtered against the static footer list.
+  const visibleMembers = members.filter(({ id: memberId }) => !leadership.some((editor) => editor.id === memberId));
   const editorial = id === "editorial";
 
   return (
@@ -64,16 +68,18 @@ function Department({ id, title, members, nested = false }: (typeof teamDepartme
       {/* Previously the editorial cards occupied the first two tracks of the full-width grid. */}
       {/* Graphics previously used the shared four-column department grid. */}
       <ul className={id === "graphics-makeup" ? "flex flex-wrap justify-center gap-3 sm:gap-6 [&>li]:w-[calc((100%-0.75rem)/2)] sm:[&>li]:w-[calc((100%-1.5rem)/2)] lg:[&>li]:w-[calc((100%-4.5rem)/4)]" : editorial ? "mx-auto grid max-w-[528px] grid-cols-2 gap-3 sm:gap-6" : departmentGrid}>
-        {/* Previously only reporting portraits filled their frames by default. */}
-        {visibleMembers.map((member) => <TeamCard key={member.name} {...member} />)}
+        {visibleMembers.map((member) => <TeamCard key={member.id ?? member.name} {...member} />)}
       </ul>
     </section>
   );
 }
 
-const digitalDepartments = teamDepartments.filter(({ id }) => id === "online" || id === "multimedia");
+// Previously the page rendered editorialTeam and teamDepartments from local files.
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  const response = await apiRequest({ url: `${APIEndpoint.base_url}/team`, method: "GET", revalidate: 30 });
+  const { leadership, digitalLead, departments: teamDepartments } = response.data as TeamData;
+  const digitalDepartments = teamDepartments.filter(({ id }) => id === "online" || id === "multimedia");
   return (
     <Container>
       {/* Previous directory and leadership widths were 960px and 220px. */}
@@ -81,8 +87,8 @@ export default function TeamPage() {
         <h1 className={headingClass}>আমরা</h1>
         {/* The publisher previously appeared in a separate row above the editor. */}
         <ul aria-label="সম্পাদক ও প্রকাশক" className="mx-auto grid max-w-[516px] grid-cols-2 gap-3 sm:gap-4">
-          {editorialTeam.map(({ name, role, photo }) => (
-            <TeamCard key={role} name={name} role={role} photo={photo} />
+          {leadership.map(({ id, name, role, photo, fillPortrait }) => (
+            <TeamCard key={id ?? name} name={name} role={role} photo={photo} fillPortrait={fillPortrait} />
           ))}
           {/* <TeamCard name="ইউসুফ আলী" role="প্রকাশক" photo="/images/team-usuf-ali.webp" fillPortrait /> */}
           {/* Previously duplicated the publisher already rendered from editorialTeam. */}
@@ -115,16 +121,14 @@ export default function TeamPage() {
 
         {/* The previous directory rendered each department as a top-level section. */}
         {teamDepartments.map((department) => {
-          if (department.id === "multimedia") return null;
-          if (department.id !== "online") return <Department key={department.id} {...department} />;
+          if (department.id === "multimedia" && teamDepartments.some(({ id }) => id === "online")) return null;
+          if (department.id !== "online") return <Department key={department.id} {...department} leadership={leadership} />;
 
           return (
             <section key="digital" id="team-digital" className="mt-10 scroll-mt-24 border-t border-red-100 pt-5" aria-labelledby="team-digital-heading">
               <h2 id="team-digital-heading" className={headingClass}>ডিজিটাল বিভাগ</h2>
-              <ul className="mx-auto grid max-w-[250px]">
-                <TeamCard {...digitalLead} />
-              </ul>
-              {digitalDepartments.map((item) => <Department key={item.id} {...item} nested />)}
+              {digitalLead && <ul className="mx-auto grid max-w-[250px]"><TeamCard {...digitalLead} /></ul>}
+              {digitalDepartments.map((item) => <Department key={item.id} {...item} leadership={leadership} nested />)}
             </section>
           );
         })}
