@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- CommonJS test runs directly under node --test. */
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { readFileSync } = require("node:fs");
@@ -10,10 +11,10 @@ function loadTs(relativePath) {
   const output = ts.transpileModule(readFileSync(filename, "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
   }).outputText;
-  const module = { exports: {} };
+  const compiled = { exports: {} };
   const localRequire = (name) => name.startsWith("@/") ? loadTs(`${name.slice(2)}.ts`) : require(name);
-  new Function("require", "module", "exports", output)(localRequire, module, module.exports);
-  return module.exports;
+  new Function("require", "module", "exports", output)(localRequire, compiled, compiled.exports);
+  return compiled.exports;
 }
 const { convertBangla, MAX_CONVERTER_LENGTH } = loadTs("lib/utils/bangla-converter.ts");
 const { POST } = loadTs("app/api/converter/route.ts");

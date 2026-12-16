@@ -1,3 +1,10 @@
+export class ApiTimeoutError extends Error {
+  constructor(readonly timeoutMs: number) {
+    super("Upstream API timed out after " + timeoutMs + "ms");
+    this.name = "ApiTimeoutError";
+  }
+}
+
 export class ApiHttpError extends Error {
   constructor(readonly status: number, readonly retryable = status >= 500 || status === 429) {
     super(`API request failed: ${status}`);
@@ -8,7 +15,7 @@ export class ApiHttpError extends Error {
 /** The upstream service replied, but did not return the public API envelope. */
 export class ApiInvalidResponseError extends Error {
   constructor() {
-    super("API returned an invalid JSON response");
+    super("API returned invalid JSON or an unexpected data structure");
     this.name = "ApiInvalidResponseError";
   }
 }
@@ -82,6 +89,7 @@ export const apiRequest = async ({
     : undefined;
   const effectiveRevalidate = revalidate ?? defaultRevalidate;
 
+  const started = performance.now();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -128,8 +136,17 @@ export const apiRequest = async ({
       data: apiResponse.data as any,
       message: apiResponse.message as any,
     };
+  } catch (error) {
+    if (controller.signal.aborted) throw new ApiTimeoutError(timeoutMs);
+    throw error;
   } finally {
     clearTimeout(timeout);
+    const elapsed = Math.round(performance.now() - started);
+    if (elapsed >= 2000) {
+      // Log only the resource group, never search terms or request bodies.
+      const resource = url.match(/\/api\/v\d+\/([\w-]+)/)?.[1] ?? "other";
+      console.warn("Slow API request", { resource, method, elapsed, timeoutMs });
+    }
   }
 
   /*

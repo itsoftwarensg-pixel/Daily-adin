@@ -1,7 +1,8 @@
 "use server";
 
 import { APIEndpoint } from "@/lib/api/api-endpoints";
-import { apiRequest } from "@/lib/api/client";
+import { locations, validId } from "@/lib/api/news-data";
+import { apiRequest, ApiInvalidResponseError, isApiNotFoundError } from "@/lib/api/client";
 import { cache } from "react";
 
 /** ============================================================================
@@ -21,7 +22,7 @@ export const getAllDivisionsAction = async () => {
       revalidate: 3600,
     });
 
-    return apiResponse.data;
+    return locations(apiResponse.data);
   } catch (err) {
     console.error("Error fetching divisions:", err);
     return [];
@@ -43,10 +44,12 @@ export const getDivisionBySlugAction = cache(
         method: "GET",
       });
 
-      return apiResponse.data || null;
+      const data = apiResponse.data;
+      if (!validId(data?.id)) throw new ApiInvalidResponseError();
+      return { ...data, districts: locations(data.districts) };
     } catch (err) {
-      console.error("Error fetching division by slug:", err);
-      return null;
+      if (isApiNotFoundError(err)) return null;
+      throw err;
     }
   }
 );
@@ -65,7 +68,7 @@ export const getDistrictByDivisionIdAction = async (divisionId: number) => {
       method: "GET",
     });
 
-    return apiResponse.data;
+    return locations(apiResponse.data);
   } catch (err) {
     console.error("Error fetching district by division id:", err);
     return [];

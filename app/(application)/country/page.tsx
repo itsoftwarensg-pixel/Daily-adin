@@ -18,7 +18,7 @@ export async function generateMetadata() {
 
   const category_slug = COUNTRY_PAGE.slug;
 
-  const category = await getCategoryBySlugAction(category_slug);
+  const category = await getCategoryBySlugAction(category_slug, "position_contents");
 
   if (!category) {
     return { title: "Not Found | দৈনিক এদিন" };

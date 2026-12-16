@@ -1,6 +1,6 @@
 "use client";
 import Link from "@/lib/components/common/site-link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ContentItem } from "@/lib/types/category.page";
 import {
   getContentsByCategoryIdAction,
@@ -43,47 +43,65 @@ const LoadMoreContent = ({
   excludeIDs = [],
 }: Props) => {
   // States variables
+  const pending = useRef(false);
   const [loading, setLoading] = useState(false);
   const [contents, setContents] = useState<ContentItem[]>(
-    loadMoreContents?.contents?.filter((item) => !excludeIDs.includes(item.id))
+    () => (loadMoreContents?.contents ?? []).filter((item) => item && !excludeIDs.includes(item.id))
   );
   const [page, setPage] = useState(1);
-  const recordsPerPage = 10;
+  // These four routes render five lead stories plus ten list items on page one.
+  const recordsPerPage = [
+    LOAD_MORE_TYPES.SUB_CATEGORY, LOAD_MORE_TYPES.DIVISION,
+    LOAD_MORE_TYPES.DISTRICT, LOAD_MORE_TYPES.UPAZILA,
+  ].includes(type) ? 15 : 10;
   const lastPage = loadMoreContents.last_page;
 
   const isTypeAjkerPatrika = type === LOAD_MORE_TYPES.AJKER_PATRIKA_CATEGORY;
 
   // Fetch contents based on type and id
   const fetchContents = async () => {
+    if (pending.current || page >= lastPage) return;
+    pending.current = true;
     setLoading(true);
-    const nextPage = page + 1;
+    try {
+      const nextPage = page + 1;
 
-    let data: any; // Explicitly type data as 'any' or a more specific type if known
-    if ((type === LOAD_MORE_TYPES.CATEGORY) || (type === LOAD_MORE_TYPES.AJKER_PATRIKA_CATEGORY))
-      data = await getContentsByCategoryIdAction(id, nextPage, recordsPerPage);
-    else if (type === LOAD_MORE_TYPES.SUB_CATEGORY)
-      data = await getContentsBySubCategoryIdAction(id, nextPage, recordsPerPage);
-    else if (type === LOAD_MORE_TYPES.DIVISION)
-      data = await getContentsByDivisionIdAction(id, nextPage, recordsPerPage);
-    else if (type === LOAD_MORE_TYPES.DISTRICT)
-      data = await getContentsByDistrictIdAction(id, nextPage, recordsPerPage);
-    else if (type === LOAD_MORE_TYPES.UPAZILA)
-      data = await getContentsByUpazilaIdAction(id, nextPage, recordsPerPage);
-    else if (type === LOAD_MORE_TYPES.TOPIC)
-      data = await getContentsByTopicIdAction(id, nextPage, recordsPerPage);
-    else if (type === LOAD_MORE_TYPES.WRITER)
-      data = await getContentsByWriterIdAction(id, nextPage, recordsPerPage);
+      let data: { data: ContentItem[] } | undefined;
+      if ((type === LOAD_MORE_TYPES.CATEGORY) || (type === LOAD_MORE_TYPES.AJKER_PATRIKA_CATEGORY))
+        data = await getContentsByCategoryIdAction(id, nextPage, recordsPerPage);
+      else if (type === LOAD_MORE_TYPES.SUB_CATEGORY)
+        data = await getContentsBySubCategoryIdAction(id, nextPage, recordsPerPage);
+      else if (type === LOAD_MORE_TYPES.DIVISION)
+        data = await getContentsByDivisionIdAction(id, nextPage, recordsPerPage);
+      else if (type === LOAD_MORE_TYPES.DISTRICT)
+        data = await getContentsByDistrictIdAction(id, nextPage, recordsPerPage);
+      else if (type === LOAD_MORE_TYPES.UPAZILA)
+        data = await getContentsByUpazilaIdAction(id, nextPage, recordsPerPage);
+      else if (type === LOAD_MORE_TYPES.TOPIC)
+        data = await getContentsByTopicIdAction(id, nextPage, recordsPerPage);
+      else if (type === LOAD_MORE_TYPES.WRITER)
+        data = await getContentsByWriterIdAction(id, nextPage, recordsPerPage);
 
-    // Append new contents to existing contents
-    setContents((prev) => [
-      ...prev,
-      ...data.data.filter(
-        (item: { id: number }) => !excludeIDs.includes(item.id)
-      ),
-    ]);
+      if (!Array.isArray(data?.data)) throw new Error("Invalid content page");
+      const incoming = data.data;
+      setContents((prev) => {
+        const seen = new Set([...excludeIDs.map(Number), ...prev.map((item) => Number(item.id))]);
+        const additions = incoming.filter((item) => {
+          const key = Number(item.id);
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+        return prev.concat(additions);
+      });
 
-    setPage(nextPage);
-    setLoading(false);
+      setPage(nextPage);
+    } catch (error) {
+      console.error("Page load failed", error);
+    } finally {
+      pending.current = false;
+      setLoading(false);
+    }
   };
 
   const isGrid = isTypeAjkerPatrika ? 'grid grid-cols-1 md:grid-cols-2 gap-4' : 'flex flex-col gap-4';
@@ -137,6 +155,7 @@ const LoadMoreContent = ({
       {page < lastPage && (
         <div className="text-[24px] text-center h-20  w-full font-normal py-4 ">
           <button
+            disabled={loading}
             onClick={fetchContents}
             className="text-white text-lg bg-red-600 px-4 py-2 flex items-center justify-center gap-4 hover:bg-red-500 rounded-sm mx-auto"
           >

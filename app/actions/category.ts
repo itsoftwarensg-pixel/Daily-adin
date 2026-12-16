@@ -1,5 +1,8 @@
 "use server";
 
+import type { CategoryType } from "@/lib/types/category.page";
+import { categoryData, rows, validId } from "@/lib/api/news-data";
+
 import { isApiNotFoundError, apiRequest } from "@/lib/api/client";
 import { APIEndpoint } from "@/lib/api/api-endpoints";
 
@@ -21,7 +24,9 @@ export const getAllCategoriesAction = async () => {
       method: "GET",
     });
 
-    return apiResponse.data;
+    return rows(apiResponse.data).filter((item): item is typeof item & CategoryType =>
+      validId(item.id) && typeof item.name === "string"
+    );
   } catch (err) {
     console.error("Error fetching categories:", err);
     return [];
@@ -40,10 +45,12 @@ export const getCategoryByIdAction = cache(
     try {
       const apiResponse = await apiRequest({
         url: APIEndpoint.category.getById(id, include),
+        timeoutMs: 4000,
+        tags: ["news:lists"],
         method: "GET",
       });
 
-      return apiResponse.data || null;
+      return categoryData(apiResponse.data);
     } catch (err) {
       if (isApiNotFoundError(err)) return null;
       throw err;
@@ -65,9 +72,10 @@ export const getCategoryBySlugAction = cache(
         url: APIEndpoint.category.getBySlug(slug, include),
         method: "GET",
         revalidate: 30,
+        tags: ["news:lists"],
       });
 
-      return apiResponse.data || null;
+      return categoryData(apiResponse.data);
     } catch (err) {
       // Only a confirmed 404 is a missing category. A timeout, 403, 429, or
       // 5xx must reach the error boundary rather than becoming a false 404.

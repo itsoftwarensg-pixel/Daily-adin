@@ -42,6 +42,8 @@ export const DetailsLeftSidebarDetails = ({
   const [copied, setCopied] = useState(false);
   const shareUrl = contentDetails.full_url;
   const title = contentDetails.heading;
+  const writer = contentDetails.writer;
+  const writerUrl = typeof writer?.full_url === "string" ? writer.full_url.trim() : "";
 
   const handleCopy = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -59,19 +61,13 @@ export const DetailsLeftSidebarDetails = ({
 
   return (
     <>
-      {/* Writer, TODO:: Link to writer page */}
       <div className="text-gray-700 font-semibold mb-2">
         <span>
-          {contentDetails?.writer?.custom_writer ? (
-            contentDetails?.writer?.custom_writer
-          ) : (
-            <Link
-              href={`${contentDetails?.writer?.full_url}`}
-              className="hover:text-blue-700"
-            >
-              {contentDetails?.writer?.name}
+          {writer?.custom_writer || (writer?.name && /^(?:\/(?!\/)|https?:\/\/)/i.test(writerUrl) ? (
+            <Link href={writerUrl} className="hover:text-blue-700">
+              {writer.name}
             </Link>
-          )}
+          ) : writer?.name)}
         </span>
       </div>
 

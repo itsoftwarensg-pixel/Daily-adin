@@ -1,5 +1,7 @@
 "use server";
 
+import { homepage } from "@/lib/api/news-data";
+
 import { APIEndpoint } from "@/lib/api/api-endpoints";
 import { apiRequest } from "@/lib/api/client";
 
@@ -24,5 +26,5 @@ export const getHomePageDataAction = async (include?: string) => {
     tags: ["news:home"],
   });
 
-  return apiResponse.data || null;
+  return homepage(apiResponse.data, include);
 };

@@ -18,7 +18,7 @@ interface Params {
 // Generate dynamic metadata
 export async function generateMetadata({ params }: Params) {
   const { division_slug, district_slug } = await params;
-  const district = await getDistrictBySlugAction(district_slug);
+  const district = await getDistrictBySlugAction(district_slug, "upazilas,division");
 
   if (!district) return { title: `Not Found | দৈনিক এদিন` };
 

@@ -27,6 +27,7 @@ export async function POST(request: Request) {
 
   revalidateTag("news:home");
   revalidateTag("news:latest");
+  revalidateTag("news:lists");
   revalidatePath("/");
   revalidatePath("/latest");
   if (articleId !== null) revalidateTag(`news:article:${articleId}`);

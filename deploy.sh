@@ -46,7 +46,7 @@ cleanup_failed_release() {
 
 trap cleanup_failed_release ERR
 
-for command in git npm pm2 curl flock readlink; do require_command "$command"; done
+for command in git npm node pm2 flock readlink mv; do require_command "$command"; done
 [[ -d "$REPOSITORY_DIR/.git" ]] || { echo "Repository not found: $REPOSITORY_DIR" >&2; exit 1; }
 [[ -f "$ENV_FILE" ]] || { echo "Shared environment file not found: $ENV_FILE" >&2; exit 1; }
 [[ -L "$CURRENT_LINK" ]] || {
@@ -86,38 +86,66 @@ echo "Installing dependencies and building the new release"
 [[ -f "$NEW_RELEASE/node_modules/next/dist/bin/next" ]] || { echo "Missing Next.js runtime" >&2; exit 1; }
 
 PREVIOUS_TARGET="$(readlink -f "$CURRENT_LINK")"
+CHECK="$NEW_RELEASE/scripts/check-release.mjs"
+[[ -f "$CHECK" && -f "$PREVIOUS_TARGET/.next/BUILD_ID" && -f "$PREVIOUS_TARGET/ecosystem.config.js" ]] || {
+  echo "Missing health check or previous release artifacts" >&2
+  exit 1
+}
 
-rollback() {
-  echo "Readiness check failed; restoring the previous release." >&2
-  if [[ -n "$PREVIOUS_TARGET" && -d "$PREVIOUS_TARGET" ]]; then
-    ln -sfn "$PREVIOUS_TARGET" "$CURRENT_LINK"
+switch_release() {
+  local pending="$APP_ROOT/.current.$RELEASE_ID.$BASHPID"
+  ln -s "$1" "$pending" && mv -Tf -- "$pending" "$CURRENT_LINK"
+}
+
+activate() {
+  if pm2 describe "$APP_NAME" >/dev/null 2>&1; then
     APP_CURRENT_PATH="$CURRENT_LINK" pm2 reload "$CURRENT_LINK/ecosystem.config.js" --only "$APP_NAME" --update-env
+  else
+    APP_CURRENT_PATH="$CURRENT_LINK" pm2 start "$CURRENT_LINK/ecosystem.config.js" --only "$APP_NAME" --env production
   fi
 }
 
-# The symlink change is atomic. PM2's cwd is explicitly set in ecosystem.config.js.
-ln -sfn "$NEW_RELEASE" "$CURRENT_LINK"
-if pm2 describe "$APP_NAME" >/dev/null 2>&1; then
-  APP_CURRENT_PATH="$CURRENT_LINK" pm2 reload "$CURRENT_LINK/ecosystem.config.js" --only "$APP_NAME" --update-env
-else
-  APP_CURRENT_PATH="$CURRENT_LINK" pm2 start "$CURRENT_LINK/ecosystem.config.js" --only "$APP_NAME" --env production
-fi
+wait_ready() {
+  local target="$1" attempt pid
+  for attempt in {1..4}; do
+    pid="$(pm2 pid "$APP_NAME")" || pid=""
+    # A successful response from the retiring worker must not pass this check.
+    if [[ "$pid" =~ ^[1-9][0-9]*$ ]] &&
+       [[ "$(readlink -f "/proc/$pid/cwd")" == "$target" ]] &&
+       node "$CHECK" "$PORT" && [[ "$(pm2 pid "$APP_NAME")" == "$pid" ]]; then
+      return 0
+    fi
+    sleep 2
+  done
+  return 1
+}
 
-ready=false
-for attempt in {1..12}; do
-  if curl --fail --silent --show-error --max-time 5 "http://127.0.0.1:$PORT/" >/dev/null; then
-    ready=true
-    break
+restore_on_failure() {
+  local status=$?
+  trap - EXIT ERR
+  trap '' INT TERM HUP
+  if [[ "$(readlink -f "$CURRENT_LINK")" == "$NEW_RELEASE" ]]; then
+    echo "Deployment failed. Restoring $PREVIOUS_TARGET" >&2
+    if switch_release "$PREVIOUS_TARGET" && activate && wait_ready "$PREVIOUS_TARGET" && pm2 save; then
+      echo "Previous release verified." >&2
+    else
+      echo "CRITICAL: rollback could not be verified. Check PM2 and the origin immediately." >&2
+    fi
   fi
-  sleep 2
-done
+  exit "$status"
+}
 
-if [[ "$ready" != "true" ]]; then
-  rollback
-  exit 1
-fi
-
+# Arm rollback before the atomic rename, including reload/start and save errors.
+trap - ERR
+trap restore_on_failure EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
+switch_release "$NEW_RELEASE"
+activate
+wait_ready "$NEW_RELEASE"
 pm2 save
+trap - EXIT INT TERM HUP
 DEPLOY_SUCCEEDED=true
 echo "Release $RELEASE_ID is ready."
 
@@ -125,6 +153,7 @@ echo "Release $RELEASE_ID is ready."
 # history. Failed releases are intentionally retained for investigation.
 mapfile -t old_releases < <(find "$RELEASES_DIR" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %p\n' | sort -nr | awk -v keep="$KEEP_RELEASES" 'NR > keep { print $2 }')
 for release in "${old_releases[@]:-}"; do
-  [[ "$release" == "$PREVIOUS_TARGET" ]] && continue
+  [[ "$release" == "$PREVIOUS_TARGET" || "$release" == "$NEW_RELEASE" ]] && continue
+  [[ "$release" =~ /[0-9]{14}-[a-f0-9]{12}$ && ! -L "$release" ]] || continue
   git -C "$REPOSITORY_DIR" worktree remove --force "$release"
 done

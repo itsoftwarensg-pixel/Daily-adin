@@ -1,7 +1,9 @@
 "use server"
 
 import { APIEndpoint } from "@/lib/api/api-endpoints";
-import { apiRequest } from "@/lib/api/client";
+import { locations, validId } from "@/lib/api/news-data";
+import { cache } from "react";
+import { apiRequest, ApiInvalidResponseError, isApiNotFoundError } from "@/lib/api/client";
 
 /** ============================================================================
  * Upazila APIs
@@ -20,7 +22,7 @@ export const getUpazilasByDistrictIdAction = async (districtId: number) => {
             method: "GET",
         });
 
-        return apiResponse.data;
+        return locations(apiResponse.data);
 
     } catch (err) {
         console.error("Error fetching upazilas by district id:", err);
@@ -36,20 +38,24 @@ export const getUpazilasByDistrictIdAction = async (districtId: number) => {
  * @param include - Optional comma-separated list of relations to include. e.g. 'district,division,contents'
  * @returns The upazila data or null in case of an error
  */
-export const getUpazilaByDistrictAndUpazilaSlugAction = async (districtSlug: string, upazilaSlug: string, include?: string) => {
+export const getUpazilaByDistrictAndUpazilaSlugAction = cache(async (districtSlug: string, upazilaSlug: string, include?: string) => {
     try {
         const apiResponse = await apiRequest({
             url: APIEndpoint.upazila.getByDistrictSlugAndUpazilaSlug(districtSlug, upazilaSlug, include),
             method: "GET",
         });
 
-        return apiResponse.data || null;
+        const data = apiResponse.data;
+        if (!validId(data?.id) || (include && (!validId(data.district?.id) || !data.division))) {
+            throw new ApiInvalidResponseError();
+        }
+        return data;
 
     } catch (err) {
-        console.error("Error fetching upazila by district and upazila slug:", err);
-        return null;
+        if (isApiNotFoundError(err)) return null;
+        throw err;
     }
-};
+});
 
 /**
  * Fetch a upazila by upazila slug with included relations

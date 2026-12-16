@@ -19,7 +19,7 @@ interface Params {
 export async function generateMetadata({ params }: Params) {
   const { category_slug } = await params;
 
-  const category = await getCategoryBySlugAction(category_slug);
+  const category = await getCategoryBySlugAction(category_slug, "subcategories,position_contents");
 
   if (!category) {
     return { title: "Not Found | দৈনিক এদিন" };

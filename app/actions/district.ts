@@ -1,7 +1,9 @@
 "use server";
 
 import { APIEndpoint } from "@/lib/api/api-endpoints";
-import { apiRequest } from "@/lib/api/client";
+import { locations, validId } from "@/lib/api/news-data";
+import { cache } from "react";
+import { apiRequest, ApiInvalidResponseError, isApiNotFoundError } from "@/lib/api/client";
 
 /** ============================================================================
  * District APIs
@@ -14,7 +16,7 @@ import { apiRequest } from "@/lib/api/client";
  * @param include - Optional comma-separated list of relations to include. e.g. 'contents,upazilas,division'
  * @returns The district data or an empty array in case of an error
  */
-export const getDistrictBySlugAction = async (
+export const getDistrictBySlugAction = cache(async (
   slug: string,
   include?: string
 ) => {
@@ -24,12 +26,14 @@ export const getDistrictBySlugAction = async (
       method: "GET",
     });
 
-    return apiResponse.data || null;
+    const data = apiResponse.data;
+    if (!validId(data?.id) || (include && !data.division)) throw new ApiInvalidResponseError();
+    return { ...data, upazilas: locations(data.upazilas) };
   } catch (err) {
-    console.error("Error fetching district by slug:", err);
-    return null;
+    if (isApiNotFoundError(err)) return null;
+    throw err;
   }
-};
+});
 
 /**
  * Fetches all upazilas that belong to a specific district.
@@ -45,7 +49,7 @@ export const getUpazilasByDistrictIdAction = async (districtId: number) => {
       method: "GET",
     });
 
-    return apiResponse.data;
+    return locations(apiResponse.data);
   } catch (err) {
     console.error("Error fetching upazilas by district id:", err);
     return [];

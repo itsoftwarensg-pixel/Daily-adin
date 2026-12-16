@@ -1,5 +1,8 @@
 "use server";
 
+import { article, contentPage, restoreCategory, sections, validId } from "@/lib/api/news-data";
+import { getCategoryByIdAction, getCategoryBySlugAction } from "./category";
+
 import { APIEndpoint } from "@/lib/api/api-endpoints";
 import { isApiNotFoundError, apiRequest } from "@/lib/api/client";
 import { cache } from "react";
@@ -13,24 +16,19 @@ import { cache } from "react";
  *
  * @param page - Optional page number for pagination
  * @param limit - Optional limit of items per page
- * @returns The all contents data or an empty array in case of an error
+ * @returns The all contents data
  */
 export const getAllContentsAction = async (
   page?: number,
   limit?: number
 ) => {
-  try {
-    const apiResponse = await apiRequest({
-      url: APIEndpoint.content.getAll(page, limit),
-      method: "GET",
-      tags: ["news:latest"],
-    });
+  const apiResponse = await apiRequest({
+    url: APIEndpoint.content.getAll(page, limit),
+    method: "GET",
+    tags: ["news:latest"],
+  });
 
-    return apiResponse.data;
-  } catch (err) {
-    console.error("Error fetching contents:", err);
-    return [];
-  }
+  return contentPage(apiResponse.data);
 };
 
 /**
@@ -62,9 +60,10 @@ export const searchContentsAction = async (
  * Fetch Content details by content id with included relations
  *
  * @param id - The id of the content to fetch
- * @returns The category data or an empty array in case of an error
+ * @returns Validated article or null for an invalid ID or confirmed API 404.
  */
 export const getContentByIdAction = cache(async (id: number, include?: string) => {
+  if (!validId(id)) return null;
   try {
     const apiResponse = await apiRequest({
       url: `${APIEndpoint.content.getById(id, include)}&count_view=0`,
@@ -72,7 +71,10 @@ export const getContentByIdAction = cache(async (id: number, include?: string) =
       tags: [`news:article:${id}`],
     });
 
-    return apiResponse.data || null;
+    const content = await restoreCategory(
+      apiResponse.data, id, getCategoryByIdAction, getCategoryBySlugAction
+    );
+    return article(content, id);
   } catch (err) {
     if (isApiNotFoundError(err)) return null;
     throw err;
@@ -85,24 +87,20 @@ export const getContentByIdAction = cache(async (id: number, include?: string) =
  * @param id - The id of the category to fetch
  * @param page - Optional page number for pagination
  * @param limit - Optional limit of items per page
- * @returns The category data or an empty array in case of an error
+ * @returns The category data
  */
 export const getContentsByCategoryIdAction = async (
   id: number,
   page?: number,
   limit?: number
 ) => {
-  try {
-    const apiResponse = await apiRequest({
-      url: APIEndpoint.content.getByCategoryId(id, page, limit),
-      method: "GET",
-    });
+  const apiResponse = await apiRequest({
+    url: APIEndpoint.content.getByCategoryId(id, page, limit),
+    tags: ["news:lists"],
+    method: "GET",
+  });
 
-    return apiResponse.data;
-  } catch (err) {
-    console.error("Error fetching contents by category id:", err);
-    return [];
-  }
+  return contentPage(apiResponse.data);
 };
 
 /**
@@ -111,7 +109,7 @@ export const getContentsByCategoryIdAction = async (
  * @param id - The id of the sub-category to fetch
  * @param page - Optional page number for pagination
  * @param limit - Optional limit of items per page
- * @returns The category data or an empty array in case of an error
+ * @returns The category data
  */
 export const getContentsBySubCategoryIdAction = async (
   id: number,
@@ -120,10 +118,11 @@ export const getContentsBySubCategoryIdAction = async (
 ) => {
   const apiResponse = await apiRequest({
     url: APIEndpoint.content.getBySubCategoryId(id, page, limit),
+    tags: ["news:lists"],
     method: "GET",
   });
 
-  return apiResponse.data;
+  return contentPage(apiResponse.data);
 };
 
 /**
@@ -132,24 +131,20 @@ export const getContentsBySubCategoryIdAction = async (
  * @param id - The id of the division to fetch
  * @param page - Optional page number for pagination
  * @param limit - Optional limit of items per page
- * @returns The division data or an empty array in case of an error
+ * @returns The division data
  */
 export const getContentsByDivisionIdAction = async (
   id: number,
   page?: number,
   limit?: number
 ) => {
-  try {
-    const apiResponse = await apiRequest({
-      url: APIEndpoint.content.getByDivisionId(id, page, limit),
-      method: "GET",
-    });
+  const apiResponse = await apiRequest({
+    url: APIEndpoint.content.getByDivisionId(id, page, limit),
+    tags: ["news:lists"],
+    method: "GET",
+  });
 
-    return apiResponse.data;
-  } catch (err) {
-    console.error("Error fetching contents by division id:", err);
-    return [];
-  }
+  return contentPage(apiResponse.data);
 };
 
 /**
@@ -158,24 +153,20 @@ export const getContentsByDivisionIdAction = async (
  * @param id - The id of the district to fetch
  * @param page - Optional page number for pagination
  * @param limit - Optional limit of items per page
- * @returns The district data or an empty array in case of an error
+ * @returns The district data
  */
 export const getContentsByDistrictIdAction = async (
   id: number,
   page?: number,
   limit?: number
 ) => {
-  try {
-    const apiResponse = await apiRequest({
-      url: APIEndpoint.content.getByDistrictId(id, page, limit),
-      method: "GET",
-    });
+  const apiResponse = await apiRequest({
+    url: APIEndpoint.content.getByDistrictId(id, page, limit),
+    tags: ["news:lists"],
+    method: "GET",
+  });
 
-    return apiResponse.data;
-  } catch (err) {
-    console.error("Error fetching contents by district id:", err);
-    return [];
-  }
+  return contentPage(apiResponse.data);
 };
 
 /**
@@ -184,24 +175,20 @@ export const getContentsByDistrictIdAction = async (
  * @param id - The id of the upazila to fetch
  * @param page - Optional page number for pagination
  * @param limit - Optional limit of items per page
- * @returns The upazila data or an empty array in case of an error
+ * @returns The upazila data
  */
 export const getContentsByUpazilaIdAction = async (
   id: number,
   page?: number,
   limit?: number
 ) => {
-  try {
-    const apiResponse = await apiRequest({
-      url: APIEndpoint.content.getByUpazilaId(id, page, limit),
-      method: "GET",
-    });
+  const apiResponse = await apiRequest({
+    url: APIEndpoint.content.getByUpazilaId(id, page, limit),
+    tags: ["news:lists"],
+    method: "GET",
+  });
 
-    return apiResponse.data;
-  } catch (err) {
-    console.error("Error fetching contents by upazila id:", err);
-    return [];
-  }
+  return contentPage(apiResponse.data);
 };
 
 /**
@@ -210,24 +197,20 @@ export const getContentsByUpazilaIdAction = async (
  * @param id - The id of the topic to fetch
  * @param page - Optional page number for pagination
  * @param limit - Optional limit of items per page
- * @returns The topic content data or an empty array in case of an error
+ * @returns The topic content data
  */
 export const getContentsByTopicIdAction = async (
   id: number,
   page?: number,
   limit?: number
 ) => {
-  try {
-    const apiResponse = await apiRequest({
-      url: APIEndpoint.content.getByTopicId(id, page, limit),
-      method: "GET",
-    });
+  const apiResponse = await apiRequest({
+    url: APIEndpoint.content.getByTopicId(id, page, limit),
+    tags: ["news:lists"],
+    method: "GET",
+  });
 
-    return apiResponse.data;
-  } catch (err) {
-    console.error("Error fetching contents by topic id:", err);
-    return [];
-  }
+  return contentPage(apiResponse.data);
 };
 
 /**
@@ -236,39 +219,37 @@ export const getContentsByTopicIdAction = async (
  * @param id - The id of the writer to fetch
  * @param page - Optional page number for pagination
  * @param limit - Optional limit of items per page
- * @returns The writer content data or an empty array in case of an error
+ * @returns The writer content data
  */
 export const getContentsByWriterIdAction = async (
   id: number,
   page?: number,
   limit?: number
 ) => {
-  try {
-    const apiResponse = await apiRequest({
-      url: APIEndpoint.content.getByWriterId(id, page, limit),
-      method: "GET",
-    });
+  const apiResponse = await apiRequest({
+    url: APIEndpoint.content.getByWriterId(id, page, limit),
+    tags: ["news:lists"],
+    method: "GET",
+  });
 
-    return apiResponse.data;
-  } catch (err) {
-    console.error("Error fetching contents by writer id:", err);
-    return [];
-  }
+  return contentPage(apiResponse.data);
 };
 
 /**
  * Fetch latest popular data
  *
- * @returns The content data or an empty array in case of an error
+ * @returns The content data
  */
 export const getLastestPopularDataAction = async () => {
   try {
     const apiResponse = await apiRequest({
       url: APIEndpoint.content.getLatestPopular(),
+      timeoutMs: 5000,
+      tags: ["news:lists"],
       method: "GET",
     });
 
-    return apiResponse.data;
+    return sections(apiResponse.data);
   } catch (err) {
     console.error("Error fetching latest popular data:", err);
     return [];

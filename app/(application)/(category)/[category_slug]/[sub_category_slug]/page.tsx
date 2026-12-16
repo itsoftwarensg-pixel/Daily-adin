@@ -71,6 +71,7 @@ const Page = async ({ params }: Params) => {
   ]);
 
   if (
+    !category ||
     !subCategory ||
     (Array.isArray(subCategory) && subCategory.length === 0)
   ) {

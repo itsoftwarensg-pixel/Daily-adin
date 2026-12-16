@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: Params) {
   const { division_slug, district_slug, upazila_slug } = await params;
   const upazila = await getUpazilaByDistrictAndUpazilaSlugAction(
     district_slug,
-    upazila_slug
+    upazila_slug,
+    "district,division"
   );
 
   if (!upazila) return { title: `Not Found | দৈনিক এদিন` };
@@ -77,7 +78,7 @@ const Page = async ({ params }: Params) => {
 
   // Fetch upazilas and contents in parallel
   const [upazilas, contents] = await Promise.all([
-    await getUpazilasByDistrictIdAction(upazila.district.id),
+    getUpazilasByDistrictIdAction(upazila.district.id),
     getContentsByUpazilaIdAction(upazila.id, 1, 15),
   ]);
 

@@ -50,19 +50,19 @@ export const APIEndpoint = {
       return `${APIEndpoint.base_url}/content-search${query}`;
     },
     getByCategoryId: (id: number, page?: number, limit?: number) =>
-      `${APIEndpoint.base_url}/contents/?for=category&id=${id}&page=${page}&limit=${limit}`,
+      `${APIEndpoint.base_url}/contents?for=category&id=${id}&page=${page}&limit=${limit}`,
     getBySubCategoryId: (id: number, page?: number, limit?: number) =>
-      `${APIEndpoint.base_url}/contents/?for=subcategory&id=${id}&page=${page}&limit=${limit}`,
+      `${APIEndpoint.base_url}/contents?for=subcategory&id=${id}&page=${page}&limit=${limit}`,
     getByDivisionId: (id: number, page?: number, limit?: number) =>
-      `${APIEndpoint.base_url}/contents/?for=division&id=${id}&page=${page}&limit=${limit}`,
+      `${APIEndpoint.base_url}/contents?for=division&id=${id}&page=${page}&limit=${limit}`,
     getByDistrictId: (id: number, page?: number, limit?: number) =>
-      `${APIEndpoint.base_url}/contents/?for=district&id=${id}&page=${page}&limit=${limit}`,
+      `${APIEndpoint.base_url}/contents?for=district&id=${id}&page=${page}&limit=${limit}`,
     getByUpazilaId: (id: number, page?: number, limit?: number) =>
-      `${APIEndpoint.base_url}/contents/?for=upazila&id=${id}&page=${page}&limit=${limit}`,
+      `${APIEndpoint.base_url}/contents?for=upazila&id=${id}&page=${page}&limit=${limit}`,
     getByTopicId: (id: number, page?: number, limit?: number) =>
-      `${APIEndpoint.base_url}/contents/?for=tag&id=${id}&page=${page}&limit=${limit}`,
+      `${APIEndpoint.base_url}/contents?for=tag&id=${id}&page=${page}&limit=${limit}`,
     getByWriterId: (id: number, page?: number, limit?: number) =>
-      `${APIEndpoint.base_url}/contents/?for=writer&id=${id}&page=${page}&limit=${limit}`,
+      `${APIEndpoint.base_url}/contents?for=writer&id=${id}&page=${page}&limit=${limit}`,
     getById: (id: number, include?: string) =>
       `${APIEndpoint.base_url}/contents/${id}?include=${include || ""}`,
     getLatestPopular: () => `${APIEndpoint.base_url}/contents/latest-popular`,

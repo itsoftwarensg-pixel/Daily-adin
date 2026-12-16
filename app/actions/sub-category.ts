@@ -1,5 +1,8 @@
 "use server";
 
+import { categoryData, restoreCategory } from "@/lib/api/news-data";
+import { getCategoryByIdAction, getCategoryBySlugAction } from "./category";
+
 import { APIEndpoint } from "@/lib/api/api-endpoints";
 import { isApiNotFoundError, apiRequest } from "@/lib/api/client";
 import { cache } from "react";
@@ -22,9 +25,14 @@ export const getSubCategoryBySlugAction = cache(
       const apiResponse = await apiRequest({
         url: APIEndpoint.subCategory.getBySlug(catSlug, subCatSlug, include),
         method: "GET",
+        tags: ["news:lists"],
       });
 
-      return apiResponse.data || null;
+      const data = await restoreCategory(
+        apiResponse.data, subCatSlug, getCategoryByIdAction,
+        (slug) => getCategoryBySlugAction(slug, "subcategories")
+      );
+      return categoryData(data, true);
     } catch (err) {
       if (isApiNotFoundError(err)) return null;
       throw err;

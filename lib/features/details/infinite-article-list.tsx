@@ -26,7 +26,7 @@ const InfiniteArticleList = ({
     initialContent,
   ]);
   const [nextIds, setNextIds] = useState<ContentDetailsNextItemType[]>(
-    (initialContent.next_ids || []).filter((id) => id.id !== initialContent.id)
+    () => initialContent.next_ids ?? []
   );
   const [loading, setLoading] = useState(false);
   const loadingRef = useRef(false);
@@ -47,7 +47,7 @@ const InfiniteArticleList = ({
         "next_ids,writer,tags,category"
       );
 
-      // Always update nextIds to consume the current item, even if fetch fails or is duplicate
+      // Consume successful responses, including duplicates and confirmed 404s.
       setNextIds(remainingIds);
 
       if (newContent && newContent.id) {
@@ -60,6 +60,7 @@ const InfiniteArticleList = ({
         });
       }
     } catch (error) {
+      // Wait for a fresh intersection after an outage instead of draining the queue.
       console.error("Failed to load more content", error);
     } finally {
       loadingRef.current = false;
@@ -85,9 +86,7 @@ const InfiniteArticleList = ({
     }
 
     return () => {
-      if (observerTarget.current) {
-        observer.unobserve(observerTarget.current);
-      }
+      observer.disconnect();
     };
   }, [loadMore, nextIds.length]);
 
