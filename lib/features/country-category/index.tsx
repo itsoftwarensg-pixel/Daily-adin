@@ -54,7 +54,7 @@ const CountryCategory = ({ category, contents, divisions }: Props) => {
                       href={`${division.full_url}`}
                       className="text-gray-700 hover:text-blue-700 font-semibold"
                     >
-                      {division.name_bn}
+                      {division?.name_bn}
                     </Link>
                   </li>
                 ))}

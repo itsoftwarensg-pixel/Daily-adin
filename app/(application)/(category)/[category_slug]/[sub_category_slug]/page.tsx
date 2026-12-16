@@ -23,15 +23,15 @@ export async function generateMetadata({ params }: Params) {
     category_slug,
     sub_category_slug,
     "category"
-  );
+  ).catch(()=>null);
 
   if (!subCategory) return { title: `Not Found | দৈনিক এদিন` };
 
   const title =
-    subCategory.meta_title ||
-    `${subCategory.name || subCategory.name} | দৈনিক এদিন`;
+    subCategory?.meta_title ||
+    `${subCategory?.name || subCategory?.name} | দৈনিক এদিন`;
   const description =
-    subCategory.meta_description ||
+    subCategory?.meta_description ||
     stripHtmlToPlainText(subCategory.description);
 
   return {
@@ -77,8 +77,8 @@ const Page = async ({ params }: Params) => {
     notFound();
   }
 
-  if (subCategory.category.alias !== category_slug) {
-    redirect(`/${subCategory.category.alias}/${sub_category_slug}`);
+  if (subCategory?.category?.alias && subCategory?.category?.alias !== category_slug) {
+    redirect(`/${subCategory?.category?.alias}/${sub_category_slug}`);
   }
 
   const contents = await getContentsBySubCategoryIdAction(
@@ -92,9 +92,9 @@ const Page = async ({ params }: Params) => {
       <BreadcrumbSchema
         items={[
           { name: "Home", item: "/" },
-          { name: category.name, item: `/${category_slug}` },
+          { name: category?.name, item: `/${category_slug}` },
           {
-            name: subCategory.name_bn || subCategory.name,
+            name: subCategory?.name_bn || subCategory?.name,
             item: `/${category_slug}/${sub_category_slug}`,
           },
         ]}

@@ -19,15 +19,15 @@ interface Params {
 export async function generateMetadata({ params }: Params) {
   const { category_slug } = await params;
 
-  const category = await getCategoryBySlugAction(category_slug);
+  const category = await getCategoryBySlugAction(category_slug).catch(()=>null);
 
   if (!category) {
     return { title: "Not Found | দৈনিক এদিন" };
   }
 
-  const title = category.meta_title || `${category.name} | দৈনিক এদিন`;
+  const title = category?.meta_title || `${category?.name} | দৈনিক এদিন`;
   const description =
-    category.meta_description || "দৈনিক এদিন — বাংলাদেশের বিশ্বস্ত অনলাইন সংবাদ পোর্টাল। জাতীয়, রাজনীতি, আন্তর্জাতিক, ব্যবসা, স্বাস্থ্য, খেলাধুলা ও বিনোদনের সর্বশেষ সংবাদ পড়ুন।";
+    category?.meta_description || "দৈনিক এদিন — বাংলাদেশের বিশ্বস্ত অনলাইন সংবাদ পোর্টাল। জাতীয়, রাজনীতি, আন্তর্জাতিক, ব্যবসা, স্বাস্থ্য, খেলাধুলা ও বিনোদনের সর্বশেষ সংবাদ পড়ুন।";
 
   return {
     title,
@@ -84,7 +84,7 @@ const CategorySlugPage = async ({ params }: Params) => {
       <BreadcrumbSchema
         items={[
           { name: "Home", item: "/" },
-          { name: category.name, item: `/${category_slug}` },
+          { name: category?.name, item: `/${category_slug}` },
         ]}
       />
       {/* <CategoryPage category={category} /> */}

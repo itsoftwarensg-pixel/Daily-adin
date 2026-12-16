@@ -56,7 +56,7 @@ const ArticleItemContainer: FC<Props> = React.memo(
             window.history.replaceState(null, "", targetUrl);
 
             const newTitle =
-              article.meta_title || `${article.heading} | The Daily Adin`;
+              article?.meta_title || `${article.heading} | The Daily Adin`;
             if (document.title !== newTitle) {
               document.title = newTitle;
             }

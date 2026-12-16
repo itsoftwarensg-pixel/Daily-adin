@@ -25,15 +25,15 @@ export async function generateMetadata({ params }: Params) {
   const upazila = await getUpazilaByDistrictAndUpazilaSlugAction(
     district_slug,
     upazila_slug
-  );
+  ).catch(()=>null);
 
   if (!upazila) return { title: `Not Found | দৈনিক এদিন` };
 
-  const title = upazila.meta_title || `${upazila.name_bn} | দৈনিক এদিন`;
+  const title = upazila?.meta_title || `${upazila?.name_bn} | দৈনিক এদিন`;
 
   const description =
-    upazila.meta_description ||
-    `${upazila.name_bn} উপজেলার সর্বশেষ সংবাদ ও আপডেট`;
+    upazila?.meta_description ||
+    `${upazila?.name_bn} উপজেলার সর্বশেষ সংবাদ ও আপডেট`;
 
   return {
     title,
@@ -88,15 +88,15 @@ const Page = async ({ params }: Params) => {
           { name: "Home", item: "/" },
           { name: COUNTRY_PAGE.name_bn, item: "/country" },
           {
-            name: upazila.division.name_bn,
+            name: upazila.division?.name_bn,
             item: `/country/${division_slug}`,
           },
           {
-            name: upazila.district.name_bn,
+            name: upazila.district?.name_bn,
             item: `/country/${division_slug}/${district_slug}`,
           },
           {
-            name: upazila.name_bn,
+            name: upazila?.name_bn,
             item: `/country/${division_slug}/${district_slug}/${upazila_slug}`,
           },
         ]}

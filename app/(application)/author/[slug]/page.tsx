@@ -18,7 +18,7 @@ interface Params {
 export async function generateMetadata({ params }: Params) {
   const { slug } = await params;
 
-  const response = await getWriterBySlugAction(slug);
+  const response = await getWriterBySlugAction(slug).catch(()=>null);
 
   const title = `${response.name} | দৈনিক এদিন`;
   const description =
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Params) {
       type: "website",
       locale: "bn_BD",
       url: `${SITE_CONFIG.url}/author/${slug}`,
-      images: [{ url: response.photo || SITE_CONFIG.commonOgImage, width: 1200, height: 630, alt: title }],
+      images: [{ url: response?.photo || SITE_CONFIG.commonOgImage, width: 1200, height: 630, alt: title }],
       title,
       description,
     },
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Params) {
       card: "summary_large_image",
       title,
       description,
-      images: response.photo ? [response.photo] : [SITE_CONFIG.commonOgImage],
+      images: response?.photo ? [response?.photo] : [SITE_CONFIG.commonOgImage],
     },
   };
 }

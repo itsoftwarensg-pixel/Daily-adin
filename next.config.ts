@@ -34,4 +34,5 @@ const nextConfig: NextConfig = {
     },
 };
 
+nextConfig.redirects = async () => [{source:"/politic",destination:"/politics",permanent:true},{source:"/sport",destination:"/sports",permanent:true},{source:"/bussiness",destination:"/business",permanent:true},{source:"/healthy",destination:"/health",permanent:true},{source:"/job",destination:"/jobs",permanent:true},{source:"/dhaka",destination:"/country",permanent:true},{source:"/capitalcity",destination:"/capital-city",permanent:true},{source:"/specialreport",destination:"/special-report",permanent:true}];
 export default nextConfig;

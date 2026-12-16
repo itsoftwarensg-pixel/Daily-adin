@@ -134,7 +134,7 @@ const ArchivePage = ({ divisionList, categoryList, archiveSearchResult }: PropsT
                   <label className="sr-only" htmlFor="archive-category">ক্যাটাগরি</label>
                   <select id="archive-category" value={selectedCategory} onChange={(event) => setSelectedCategory(event.target.value)} className={inputClass}>
                     <option value="">সব ক্যাটাগরি</option>
-                    {categoryList.map((category) => <option key={category.id} value={category.id}>{category.name_bn ?? category.name}</option>)}
+                    {categoryList.map((category) => <option key={category.id} value={category.id}>{category?.name_bn ?? category?.name}</option>)}
                   </select>
                 </div>
 

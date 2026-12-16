@@ -37,7 +37,7 @@ const DivisionPage = ({ contents, division }: Props) => {
               href={`${division.full_url}`}
               className="text-xl text-red-600 font-bold flex gap-2 items-center"
             >
-              <span>{division.name_bn}</span>
+              <span>{division?.name_bn}</span>
             </Link>
           </div>
 
@@ -57,7 +57,7 @@ const DivisionPage = ({ contents, division }: Props) => {
                       href={`${district.full_url}`}
                       className={`text-gray-700 hover:text-blue-700 font-semibold`}
                     >
-                      {district.name_bn}
+                      {district?.name_bn}
                     </Link>
                   </li>
                 ))}

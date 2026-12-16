@@ -16,7 +16,7 @@ interface Params {
 export async function generateMetadata({ params }: Params) {
   const { id } = await params;
 
-  const content = await getPhotoDetailsByIdAction(id);
+  const content = await getPhotoDetailsByIdAction(id).catch(()=>null);
 
   const title = `${content.name} | দৈনিক এদিন - ক্লিকস্মৃতি`;
   const description =

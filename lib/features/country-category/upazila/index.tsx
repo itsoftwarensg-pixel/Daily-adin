@@ -41,21 +41,21 @@ const UpazilaPage = ({ contents, upazila, upazilas }: Props) => {
               href={`${upazila.division.full_url}`}
               className="text-xl text-red-600 font-bold flex gap-2 items-center"
             >
-              <span>{upazila.division.name_bn}</span>
+              <span>{upazila.division?.name_bn}</span>
               <IoIosArrowForward />
             </Link>
             <Link
               href={`${upazila.district.full_url}`}
               className="text-xl text-red-600 font-bold flex gap-2 items-center"
             >
-              <span>{upazila.district.name_bn}</span>
+              <span>{upazila.district?.name_bn}</span>
               <IoIosArrowForward />
             </Link>
             <Link
               href={`${upazila.full_url}`}
               className="text-xl text-red-600 font-bold flex gap-2 items-center"
             >
-              <span>{upazila.name_bn}</span>
+              <span>{upazila?.name_bn}</span>
             </Link>
           </div>
 
@@ -75,7 +75,7 @@ const UpazilaPage = ({ contents, upazila, upazilas }: Props) => {
                     >
                       <Link
                         href={`${up.full_url}`}
-                        className={` hover:text-blue-700 font-semibold ${up.alias === upazila.alias
+                        className={` hover:text-blue-700 font-semibold ${up?.alias === upazila?.alias
                             ? "text-blue-700"
                             : "text-gray-700"
                           }`}

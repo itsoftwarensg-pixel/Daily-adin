@@ -37,11 +37,11 @@ const CategoryIndex = ({ category, sectionLinks = category.subcategories, active
               className="text-2xl border-l-4 border-red-500 text-red-500 font-bold flex gap-2 items-center"
             >
               {/* Previously the heading always displayed the current category. */}
-              <span className="pl-4">{activeSection ? "জাতীয়" : category.name}</span>
+              <span className="pl-4">{activeSection ? "জাতীয়" : category?.name}</span>
               <IoIosArrowForward />
             </Link>
             {activeSection && (
-              <span className="text-xl font-bold text-red-600">{category.name}</span>
+              <span className="text-xl font-bold text-red-600">{category?.name}</span>
             )}
           </div>
           <div className="border-b pb-2 mt-2 mb-0 pl-[22px] overflow-x-auto">
@@ -50,7 +50,7 @@ const CategoryIndex = ({ category, sectionLinks = category.subcategories, active
               sectionLinks.length > 0 && (
                 <ul className="flex gap-4 whitespace-nowrap">
                   {/* Previously mapped category.subcategories in API order. */}
-                  {orderSubsections(category.full_url, sectionLinks, (subCat) => subCat.alias).map((subCat, index) => (
+                  {orderSubsections(category.full_url, sectionLinks, (subCat) => subCat?.alias).map((subCat, index) => (
                     <li
                       key={index}
                       className="pr-4 border-r shrink-0 last:border-r-0"
@@ -60,7 +60,7 @@ const CategoryIndex = ({ category, sectionLinks = category.subcategories, active
                         aria-current={subCat === activeSection ? "page" : undefined}
                         className={`font-semibold hover:text-blue-700 ${subCat === activeSection ? "text-blue-700" : "text-gray-700"}`}
                       >
-                        {subCat.name}
+                        {subCat?.name}
                       </Link>
                     </li>
                   ))}

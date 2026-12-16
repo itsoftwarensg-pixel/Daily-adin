@@ -34,7 +34,7 @@ export async function generateMetadata() {
 }
 
 const Page = async () => {
-  const response = await getAllContentsAction(1, 102);
+  const response = await getAllContentsAction(1, 102).catch(()=>null);
 
   return <LatestContentPage data={response} />;
 };

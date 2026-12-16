@@ -28,16 +28,16 @@ export async function generateMetadata({ params }: Params) {
   const content = await getContentByIdAction(
     id,
     "next_ids,writer,tags,category"
-  );
+  ).catch(()=>null);
 
   if (!content) notFound();
 
   // -- Meta Title --
-  const title = content.meta_title || `${content.heading} | দৈনিক এদিন`;
+  const title = content?.meta_title || `${content.heading} | দৈনিক এদিন`;
   
   // -- Meta description --
   const description =
-    content.meta_description ||
+    content?.meta_description ||
     stripHtmlToPlainText(content.content_details) ||
     "দৈনিক এদিন — বাংলাদেশের বিশ্বস্ত অনলাইন সংবাদ পোর্টাল। জাতীয়, রাজনীতি, আন্তর্জাতিক, ব্যবসা, স্বাস্থ্য, খেলাধুলা ও বিনোদনের সর্বশেষ সংবাদ পড়ুন।";
   
@@ -92,8 +92,8 @@ const Page = async ({ params }: Params) => {
   }
 
   // Redirect to correct category if alias doesn't match
-  if (content.category.alias !== category) {
-    redirect(`/${content.category.alias}/${content.id}`);
+  if (content?.category?.alias && content?.category?.alias !== category) {
+    redirect(`/${content?.category?.alias}/${content.id}`);
   }
 
   return (
@@ -103,8 +103,8 @@ const Page = async ({ params }: Params) => {
         items={[
           { name: "Home", item: "/" },
           {
-            name: content.category.name,
-            item: `/${content.category.alias}`,
+            name: content?.category?.name,
+            item: `/${content?.category?.alias}`,
           },
           {
             name: content.heading,
@@ -120,8 +120,8 @@ const Page = async ({ params }: Params) => {
         dateModified={content.updated_at || content.created_at}
         authorName={content.writer?.name_bn || "নিজস্ব প্রতিবেদক"}
         authorUrl={`/author/${content.writer?.slug || "staff"}`}
-        description={content.meta_description || content.content_brief}
-        articleSection={content.category.name}
+        description={content?.meta_description || content.content_brief}
+        articleSection={content?.category?.name}
         keywords={
           content.meta_keywords ||
           content.tags?.map((t: any) => t.name_bn).join(",")

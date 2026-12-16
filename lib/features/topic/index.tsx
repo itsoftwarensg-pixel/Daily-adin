@@ -31,7 +31,7 @@ const TopicPage = ({ topic, data }: Props) => {
                 <h4
                   className="text-2xl text-red-600 font-bold flex gap-2 items-center"
                 >
-                  <span>{topic.name}</span>
+                  <span>{topic?.name}</span>
                 </h4>
               </div>
             </div>

@@ -37,14 +37,14 @@ const DistrictPage = ({ contents, district }: Props) => {
               href={`${district.division.full_url}`}
               className="text-xl text-red-600 font-bold flex gap-2 items-center"
             >
-              <span>{district.division.name_bn}</span>
+              <span>{district.division?.name_bn}</span>
               <IoIosArrowForward />
             </Link>
             <Link
               href={`${district.full_url}`}
               className="text-xl text-red-600 font-bold flex gap-2 items-center"
             >
-              <span>{district.name_bn}</span>
+              <span>{district?.name_bn}</span>
             </Link>
           </div>
 
@@ -64,7 +64,7 @@ const DistrictPage = ({ contents, district }: Props) => {
                       href={`${upazila.full_url}`}
                       className={`text-gray-700 hover:text-blue-700 font-semibold`}
                     >
-                      {upazila.name_bn}
+                      {upazila?.name_bn}
                     </Link>
                   </li>
                 ))}

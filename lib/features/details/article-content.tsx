@@ -21,8 +21,8 @@ const ArticleContent = memo(({ contentDetails, forwardRef }: Props) => {
       {/* 1. Desktop Only Sidebar (Category + Details) */}
       <div className="hidden xl:block xl:col-span-3 xl:sticky xl:top-16 self-start xl:pr-8 print:hidden">
         <DetailsLeftSidebarCategory
-          category={contentDetails.category.name}
-          categoryUrl={`/${contentDetails.category.alias}`}
+          category={contentDetails?.category?.name}
+          categoryUrl={`/${contentDetails?.category?.alias}`}
         />
         <div className="mt-2">
           <DetailsLeftSidebarDetails contentDetails={contentDetails} />
@@ -34,8 +34,8 @@ const ArticleContent = memo(({ contentDetails, forwardRef }: Props) => {
         {/* Mobile-Only Category (Interleaved) */}
         <div className="xl:hidden block print:block">
           <DetailsLeftSidebarCategory
-            category={contentDetails.category.name}
-            categoryUrl={`/${contentDetails.category.alias}`}
+            category={contentDetails?.category?.name}
+            categoryUrl={`/${contentDetails?.category?.alias}`}
           />
         </div>
 

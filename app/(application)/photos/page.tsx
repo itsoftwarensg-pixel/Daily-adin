@@ -36,7 +36,7 @@ export async function generateMetadata() {
 }
 
 const Page = async () => {
-  const response = await getAllPhotoAlbumAction(1, 12);
+  const response = await getAllPhotoAlbumAction(1, 12).catch(()=>null);
 
   return (
     <>

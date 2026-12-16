@@ -121,7 +121,7 @@ const HomeCountryFilter = ({ divisionList }: PropsType) => {
           <option value="">বিভাগ</option>
           {divisionList.map((division) => (
             <option key={division.id} value={division.id}>
-              {division.name_bn ?? division.name}
+              {division?.name_bn ?? division?.name}
             </option>
           ))}
         </select>
@@ -136,7 +136,7 @@ const HomeCountryFilter = ({ divisionList }: PropsType) => {
           <option value="">জেলা</option>
           {districtList.map((district) => (
             <option key={district.id} value={district.id}>
-              {district.name_bn ?? district.name}
+              {district?.name_bn ?? district?.name}
             </option>
           ))}
         </select>
@@ -151,7 +151,7 @@ const HomeCountryFilter = ({ divisionList }: PropsType) => {
           <option value="">উপজেলা</option>
           {upazilaList.map((upazila) => (
             <option key={upazila.id} value={upazila.id}>
-              {upazila.name_bn ?? upazila.name}
+              {upazila?.name_bn ?? upazila?.name}
             </option>
           ))}
         </select>

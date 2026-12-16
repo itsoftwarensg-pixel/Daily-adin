@@ -11,15 +11,15 @@ import AjkerPatrikaCategory from "@/lib/features/ajkerpartika-category";
 export async function generateMetadata() {
     const category_slug = AJKER_PATRIKA_PAGE.slug;
 
-    const category = await getCategoryBySlugAction(category_slug);
+    const category = await getCategoryBySlugAction(category_slug).catch(()=>null);
 
     if (!category) {
         return { title: "Not Found | দৈনিক এদিন" };
     }
 
-    const title = category.meta_title || `${category.name} | দৈনিক এদিন`;
+    const title = category?.meta_title || `${category?.name} | দৈনিক এদিন`;
     const description =
-        category.meta_description;
+        category?.meta_description;
 
     return {
         title,
@@ -65,7 +65,7 @@ const Page = async () => {
             <BreadcrumbSchema
                 items={[
                     { name: "Home", item: "/" },
-                    { name: category.name, item: `/${category_slug}` },
+                    { name: category?.name, item: `/${category_slug}` },
                 ]}
             />
 

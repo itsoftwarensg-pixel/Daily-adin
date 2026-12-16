@@ -35,7 +35,7 @@ export async function generateMetadata() {
 }
 
 const Page = async () => {
-  const videos = await getAllVideosAction(1, 12);
+  const videos = await getAllVideosAction(1, 12).catch(()=>null);
 
   return (
     <>

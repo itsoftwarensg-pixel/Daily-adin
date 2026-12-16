@@ -34,14 +34,14 @@ const SubCategoryIndex = ({ subCategory, category, contents }: Props) => {
                 href={`${category.full_url}`}
                 className="text-2xl border-l-4 border-red-500 text-red-500 font-bold flex gap-2 items-center"
               >
-                <span className="pl-4">{category.name}</span>
+                <span className="pl-4">{category?.name}</span>
                 <IoIosArrowForward />
               </Link>
               <Link
                 href={`${subCategory.full_url}`}
                 className="text-xl text-red-600 font-bold flex gap-2 items-center"
               >
-                <span>{subCategory.name}</span>
+                <span>{subCategory?.name}</span>
               </Link>
             </div>
             <div className="border-b pb-2 mt-2 mb-0 pl-[22px] overflow-x-auto">
@@ -50,7 +50,7 @@ const SubCategoryIndex = ({ subCategory, category, contents }: Props) => {
                 category.subcategories.length > 0 && (
                   <ul className="flex gap-4 whitespace-nowrap">
                     {/* Previously mapped category.subcategories in API order. */}
-                    {orderSubsections(category.full_url, category.subcategories, (subCat) => subCat.alias).map((subCat, index) => (
+                    {orderSubsections(category.full_url, category.subcategories, (subCat) => subCat?.alias).map((subCat, index) => (
                       <li
                         key={index}
                         className={
@@ -61,12 +61,12 @@ const SubCategoryIndex = ({ subCategory, category, contents }: Props) => {
                       >
                         <Link
                           href={`${subCat.full_url}`}
-                          className={` hover:text-blue-700 font-semibold ${subCat.alias == subCategory.alias
+                          className={` hover:text-blue-700 font-semibold ${subCat?.alias == subCategory?.alias
                             ? "text-blue-700"
                             : "text-gray-700"
                             }`}
                         >
-                          {subCat.name}
+                          {subCat?.name}
                         </Link>
                       </li>
                     ))}

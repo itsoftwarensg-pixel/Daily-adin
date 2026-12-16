@@ -18,7 +18,7 @@ interface Params {
 export async function generateMetadata({ params }: Params) {
   const { id } = await params;
 
-  const content = await getVideoDetailsByIdAction(id);
+  const content = await getVideoDetailsByIdAction(id).catch(()=>null);
 
   const title = `${content.title} | দৈনিক এদিন - ভিডিও`;
   const description =

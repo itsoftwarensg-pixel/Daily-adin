@@ -17,14 +17,14 @@ interface Params {
 // Generate dynamic metadata
 export async function generateMetadata({ params }: Params) {
   const { division_slug } = await params;
-  const division = await getDivisionBySlugAction(division_slug);
+  const division = await getDivisionBySlugAction(division_slug).catch(()=>null);
 
   if (!division) return { title: `Not Found | দৈনিক এদিন` };
 
-  const title = division.meta_title || `${division.name_bn} | দৈনিক এদিন`;
+  const title = division?.meta_title || `${division?.name_bn} | দৈনিক এদিন`;
   const description =
-    division.meta_description ||
-    `${division.name_bn} বিভাগের সর্বশেষ সংবাদ ও আপডেট`;
+    division?.meta_description ||
+    `${division?.name_bn} বিভাগের সর্বশেষ সংবাদ ও আপডেট`;
 
   return {
     title,
@@ -72,7 +72,7 @@ const Page = async ({ params }: Params) => {
         items={[
           { name: "Home", item: "/" },
           { name: COUNTRY_PAGE.name_bn, item: "/country" },
-          { name: division.name_bn, item: `/country/${division_slug}` },
+          { name: division?.name_bn, item: `/country/${division_slug}` },
         ]}
       />
       <DivisionPage division={division} contents={contents} />

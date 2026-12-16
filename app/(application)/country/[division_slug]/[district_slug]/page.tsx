@@ -18,14 +18,14 @@ interface Params {
 // Generate dynamic metadata
 export async function generateMetadata({ params }: Params) {
   const { division_slug, district_slug } = await params;
-  const district = await getDistrictBySlugAction(district_slug);
+  const district = await getDistrictBySlugAction(district_slug).catch(()=>null);
 
   if (!district) return { title: `Not Found | দৈনিক এদিন` };
 
-  const title = district.meta_title || `${district.name_bn} | দৈনিক এদিন`;
+  const title = district?.meta_title || `${district?.name_bn} | দৈনিক এদিন`;
   const description =
-    district.meta_description ||
-    `${district.name_bn} জেলার সর্বশেষ সংবাদ ও আপডেট`;
+    district?.meta_description ||
+    `${district?.name_bn} জেলার সর্বশেষ সংবাদ ও আপডেট`;
 
   return {
     title,
@@ -75,11 +75,11 @@ const Page = async ({ params }: Params) => {
           { name: "Home", item: "/" },
           { name: COUNTRY_PAGE.name_bn, item: "/country" },
           {
-            name: district.division.name_bn,
+            name: district.division?.name_bn,
             item: `/country/${division_slug}`,
           },
           {
-            name: district.name_bn,
+            name: district?.name_bn,
             item: `/country/${division_slug}/${district_slug}`,
           },
         ]}

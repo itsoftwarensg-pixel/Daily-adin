@@ -35,7 +35,7 @@ export async function generateMetadata() {
 }
 
 const Page = async () => {
-  const response = await getAllWritersAction(1, 20);
+  const response = await getAllWritersAction(1, 20).catch(()=>null);
 
   return <WriterList data={response} />;
 };

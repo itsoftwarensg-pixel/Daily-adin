@@ -1,11 +1,11 @@
 import type { NavbarMenuItem } from "@/lib/types/common.types";
 
 // Previously the primary menu went directly from entertainment to videos.
-const mainOrder = ["latest", "national", "politics", "international", "country", "sports", "entertainment", "literature", "lifestyle", "videos"];
+const mainOrder = ["latest", "national", "politics", "politic", "international", "country", "dhaka", "sports", "sport", "bussiness", "business", "entertainment", "literature", "lifestyle", "healthy", "health", "law-crime", "feature", "education", "job", "jobs", "videos"];
 const menuLabels: Record<string, string> = {
   latest: "সর্বশেষ", national: "জাতীয়", politics: "রাজনীতি", international: "আন্তর্জাতিক",
   country: "সারাদেশ", sports: "খেলা", entertainment: "বিনোদন",
-  literature: "শিল্প ও সাহিত্য", lifestyle: "লাইফস্টাইল", videos: "ভিডিও ঘর",
+  literature: "শিল্প ও সাহিত্য", lifestyle: "লাইফস্টাইল", politic: "রাজলোক", dhaka: "প্রান্তলোক", bussiness: "বাণিজ্য", business: "বাণিজ্য", sport: "ক্রীড়ালোক", healthy: "স্বাস্থ্য পরামর্শ", "law-crime": "আইন-অপরাধ", feature: "ফিচারলোক", education: "শিক্ষাঙ্গনলোক", job: "কর্মলোক", videos: "ভিডিও ঘর",
 };
 export const MORE_MENU_HREF = "#more-categories";
 
@@ -30,7 +30,7 @@ function prioritize<T>(items: T[], order: string[], key: (item: T) => string) {
 
 export function orderSubsections<T>(category: string, items: T[], key: (item: T) => string) {
   const order = subsectionOrders[slug(category)];
-  return order ? prioritize(items, order, (item) => slug(key(item))) : items;
+  items=(items||[]).filter(Boolean); return order ? prioritize(items, order, (item) => slug(key(item))) : items;
 }
 
 export function orderHeaderMenus(menus: NavbarMenuItem[] | null) {
@@ -55,7 +55,7 @@ export function orderHeaderMenus(menus: NavbarMenuItem[] | null) {
   const primary = prioritize(prepared.filter((item) => mainOrder.includes(slug(item.href))), mainOrder, (item) => slug(item.href))
     .map((item) => ({
       ...item,
-      text: menuLabels[slug(item.href)],
+      text: menuLabels[slug(item.href)] ?? item.text,
       // Category children previously appeared in header dropdowns.
       // children: item.children,
       children: ["lifestyle", "entertainment", "sports", "country", "national"].includes(slug(item.href)) ? undefined : item.children,
