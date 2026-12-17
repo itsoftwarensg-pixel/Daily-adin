@@ -123,7 +123,8 @@ const Navbar = ({ menus }: Props) => {
                       // Previous: visible menu links used Next.js' default prefetch.
                       prefetch={false}
                       aria-current={pathname === item.href ? "page" : undefined}
-                      className={`flex min-h-11 items-center justify-center gap-1.5 border-b-2 px-2 text-base font-bold hover:border-red-300 hover:bg-slate-100 hover:text-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-red-700 ${pathname === item.href || openDropdown === item.text ? "border-red-700 text-red-800" : "border-transparent text-slate-900"}`}
+                      // Previously the labels used text-base and a flat hover background.
+                      className={`flex min-h-12 items-center justify-center gap-1.5 rounded-t-md border-b-2 px-2 text-[17px] font-bold leading-normal transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-900 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-red-700 xl:text-lg ${pathname === item.href || openDropdown === item.text ? "border-red-700 bg-red-50 text-red-900" : "border-transparent text-slate-950"}`}
                     >
                       {item.text}
                       {item.children && (

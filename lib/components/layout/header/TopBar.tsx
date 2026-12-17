@@ -34,7 +34,8 @@ const socialLinks = [
 ];
 
 // Utility links previously used text-sm and an 8-unit minimum height.
-const utilityLinkClass = "inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded px-2 text-lg font-normal leading-snug text-slate-950 hover:bg-red-50 hover:text-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-700";
+// Previously utility links used text-lg and a 36px minimum height.
+const utilityLinkClass = "inline-flex min-h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded px-2 text-[15px] font-normal leading-normal text-slate-950 hover:bg-red-50 hover:text-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-700";
 
 // Props
 interface Props {
@@ -226,8 +227,9 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
           {/* The date previously shared a growing wrapper with the first utility link. */}
           {/* Previous utility strip used a full-width pale red background and a left date rule. */}
           {/* The previous strip had a rounded panel and a separate date box. */}
-          <div className="col-span-3 flex items-center justify-between gap-4 whitespace-nowrap border-t border-slate-200 bg-white px-3 py-1 xl:px-4">
-            <p className="flex items-center gap-2 text-base font-normal leading-snug text-slate-900">
+          {/* Previously the strip had 4px vertical padding and a 16px date. */}
+          <div className="col-span-3 flex items-center justify-between gap-4 whitespace-nowrap border-t border-slate-200 bg-white px-3 xl:px-4">
+            <p className="flex items-center gap-2 text-[15px] font-normal leading-normal text-slate-900">
               <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-slate-500" />
               {todayDate}
             </p>
