@@ -9,9 +9,36 @@ const menuLabels: Record<string, string> = {
 };
 export const MORE_MENU_HREF = "#more-categories";
 
+// The live menu still returns these legacy paths.
+const menuPathAliases = new Map([
+  ["/natioanl", "/national"],
+  ["/capitalcity", "/capital-city"],
+  ["/sciense", "/science"],
+  ["/campucs", "/campus"],
+  ["/medias", "/media"],
+  ["/festibal", "/festival"],
+  ["/provash", "/probash"],
+  ["/opinyon", "/opinion"],
+  ["/intervieuw", "/interview"],
+  ["/agriculcure", "/agriculture"],
+  ["/entreprenur", "/entrepreneur"],
+  ["/literatures", "/literature"],
+  ["/news-buletin", "/news-bulletin"],
+  ["/photo", "/photos"],
+  ["/video", "/videos"],
+  ["/archives", "/archive"],
+  ["/feature/woman", "/feature/women"],
+]);
+
 export function childMenuHref(parent: NavbarMenuItem, child: NavbarMenuItem) {
-  if (child.isCat || child.href.startsWith("/") || /^https?:\/\//i.test(child.href)) return child.href;
-  return parent.isMegaMenu ? `/${child.href}` : `${parent.href.replace(/\/$/, "")}/${child.href}`;
+  // Previously absolute category paths were returned without resolving aliases.
+  if (child.href.startsWith("/") || /^https?:\/\//i.test(child.href)) {
+    return menuPathAliases.get(child.href) ?? child.href;
+  }
+  const href = child.isCat || parent.isMegaMenu
+    ? `/${child.href}`
+    : `${parent.href.replace(/\/$/, "")}/${child.href}`;
+  return menuPathAliases.get(href) ?? href;
 }
 
 const subsectionOrders: Record<string, string[]> = {
@@ -35,16 +62,23 @@ export function orderSubsections<T>(category: string, items: T[], key: (item: T)
 
 export function orderHeaderMenus(menus: NavbarMenuItem[] | null) {
   if (!menus?.length) return [];
-  const prepared = menus.map((item) => item.children
-    ? { ...item, children: orderSubsections(item.href, item.children, (child) => child.href) }
-    : item);
+  const prepared: NavbarMenuItem[] = menus.map((item) => {
+    const href = menuPathAliases.get(item.href) ?? item.href;
+    return {
+      ...item,
+      href,
+      children: item.children && orderSubsections(href, item.children, (child) => child.href),
+    };
+  });
   if (!prepared.some((item) => slug(item.href) === "latest")) {
     prepared.push({ text: "সর্বশেষ", href: "/latest" });
   }
   for (const category of ["literature", "lifestyle"]) {
     if (prepared.some((item) => slug(item.href) === category)) continue;
-    const group = prepared.find((item) => item.children?.some((child) => slug(child.href) === category));
-    const child = group?.children?.find((item) => slug(item.href) === category);
+    const group = prepared.find((item) =>
+      item.children?.some((child) => slug(childMenuHref(item, child)) === category)
+    );
+    const child = group && group.children?.find((item) => slug(childMenuHref(group, item)) === category);
     if (group && child) prepared.push({ ...child, href: childMenuHref(group, child) });
   }
   if (!prepared.some((item) => slug(item.href) === "videos")) {
