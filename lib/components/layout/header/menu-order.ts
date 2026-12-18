@@ -1,7 +1,7 @@
 import type { NavbarMenuItem } from "@/lib/types/common.types";
 
-// Previously the primary menu went directly from entertainment to videos.
-const mainOrder = ["latest", "national", "politics", "international", "country", "sports", "entertainment", "literature", "lifestyle", "videos"];
+// Previous primary menu: latest, national, politics, international, country, sports, entertainment, literature, lifestyle, videos.
+const mainOrder = ["latest", "politics", "international", "country", "sports", "entertainment", "lifestyle", "videos"];
 const menuLabels: Record<string, string> = {
   latest: "সর্বশেষ", national: "জাতীয়", politics: "রাজনীতি", international: "আন্তর্জাতিক",
   country: "সারাদেশ", sports: "খেলা", entertainment: "বিনোদন",
@@ -11,6 +11,13 @@ export const MORE_MENU_HREF = "#more-categories";
 
 // The live menu still returns these legacy paths.
 const menuPathAliases = new Map([
+  ["/nationnal", "/national"],
+  ["/capitalciti", "/capital-city"],
+  ["/specialreports", "/special-report"],
+  ["/politisc", "/politics"],
+  ["/internatioal", "/international"],
+  ["/cuntry", "/country"],
+  ["/sporst", "/sports"],
   ["/natioanl", "/national"],
   ["/capitalcity", "/capital-city"],
   ["/sciense", "/science"],
@@ -27,18 +34,24 @@ const menuPathAliases = new Map([
   ["/photo", "/photos"],
   ["/video", "/videos"],
   ["/archives", "/archive"],
+  ["/archieves", "/archive"],
   ["/feature/woman", "/feature/women"],
 ]);
+
+function normalizeMenuPath(href: string) {
+  const canonicalHref = href.replace(/^\/(cuntry|sporst)(?=\/)/, (_, category) => category === "cuntry" ? "/country" : "/sports");
+  return menuPathAliases.get(canonicalHref) ?? canonicalHref;
+}
 
 export function childMenuHref(parent: NavbarMenuItem, child: NavbarMenuItem) {
   // Previously absolute category paths were returned without resolving aliases.
   if (child.href.startsWith("/") || /^https?:\/\//i.test(child.href)) {
-    return menuPathAliases.get(child.href) ?? child.href;
+    return normalizeMenuPath(child.href);
   }
   const href = child.isCat || parent.isMegaMenu
     ? `/${child.href}`
     : `${parent.href.replace(/\/$/, "")}/${child.href}`;
-  return menuPathAliases.get(href) ?? href;
+  return normalizeMenuPath(href);
 }
 
 const subsectionOrders: Record<string, string[]> = {
@@ -61,43 +74,23 @@ export function orderSubsections<T>(category: string, items: T[], key: (item: T)
 }
 
 export function orderHeaderMenus(menus: NavbarMenuItem[] | null) {
-  if (!menus?.length) return [];
-  const prepared: NavbarMenuItem[] = menus.map((item) => {
-    const href = menuPathAliases.get(item.href) ?? item.href;
+  const prepared: NavbarMenuItem[] = (menus ?? []).map((item) => {
+    const href = normalizeMenuPath(item.href);
     return {
       ...item,
       href,
       children: item.children && orderSubsections(href, item.children, (child) => child.href),
     };
   });
-  if (!prepared.some((item) => slug(item.href) === "latest")) {
-    prepared.push({ text: "সর্বশেষ", href: "/latest" });
-  }
-  for (const category of ["literature", "lifestyle"]) {
-    if (prepared.some((item) => slug(item.href) === category)) continue;
-    const group = prepared.find((item) =>
-      item.children?.some((child) => slug(childMenuHref(item, child)) === category)
-    );
-    const child = group && group.children?.find((item) => slug(childMenuHref(group, item)) === category);
-    if (group && child) prepared.push({ ...child, href: childMenuHref(group, child) });
-  }
-  if (!prepared.some((item) => slug(item.href) === "videos")) {
-    const videos = prepared.flatMap((item) => item.children ?? []).find((item) => slug(item.href) === "videos");
-    prepared.push({ text: videos?.text ?? "ভিডিও ঘর", href: "/videos" });
-  }
-  // Previously all categories were rendered at the top level after sorting.
-  const primary = prioritize(prepared.filter((item) => mainOrder.includes(slug(item.href))), mainOrder, (item) => slug(item.href))
-    .map((item) => ({
-      ...item,
-      text: menuLabels[slug(item.href)],
-      // Category children previously appeared in header dropdowns.
-      // children: item.children,
-      children: ["lifestyle", "entertainment", "sports", "country", "national"].includes(slug(item.href)) ? undefined : item.children,
-    }));
+  // Previously only selected categories were promoted from the API menu.
+  const primary = mainOrder.map((category) => ({
+    text: menuLabels[category],
+    href: `/${category}`,
+  }));
   const more = new Map<string, NavbarMenuItem>();
-  const primaryLinks = new Set(primary.map((item) => slug(item.href)));
+  const primaryLinks = new Set(primary.map((item) => item.href));
   for (const item of prepared) {
-    if (primaryLinks.has(slug(item.href))) continue;
+    if (primaryLinks.has(item.href)) continue;
     if (!item.isMegaMenu || item.href !== "/") more.set(item.href, { text: item.text, href: item.href, isCat: true });
     for (const child of item.children ?? []) {
       const href = childMenuHref(item, child);
