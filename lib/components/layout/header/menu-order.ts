@@ -38,7 +38,7 @@ const menuPathAliases = new Map([
   ["/feature/woman", "/feature/women"],
 ]);
 
-function normalizeMenuPath(href: string) {
+export function normalizeMenuPath(href: string) {
   const canonicalHref = href.replace(/^\/(cuntry|sporst)(?=\/)/, (_, category) => category === "cuntry" ? "/country" : "/sports");
   return menuPathAliases.get(canonicalHref) ?? canonicalHref;
 }

@@ -2,6 +2,7 @@ import React from "react";
 import { getContentByIdAction } from "@/app/actions/content";
 import DetailsPage from "@/lib/features/details";
 import { notFound, redirect } from "next/navigation";
+import { normalizeMenuPath } from "@/lib/components/layout/header/menu-order";
 import { ArticleSchema, BreadcrumbSchema } from "@/lib/components/seo/schemas";
 import { stripHtmlToPlainText } from "@/lib/utils/helpers";
 import { SITE_CONFIG } from "@/lib/config/site-config";
@@ -92,8 +93,10 @@ const Page = async ({ params }: Params) => {
   }
 
   // Redirect to correct category if alias doesn't match
-  if (content.category.alias !== category) {
-    redirect(`/${content.category.alias}/${content.id}`);
+  // Previously the raw API alias could redirect back to a legacy URL.
+  const categoryPath = normalizeMenuPath(`/${content.category.alias}`);
+  if (categoryPath !== `/${category}`) {
+    redirect(`${categoryPath}/${content.id}`);
   }
 
   return (
