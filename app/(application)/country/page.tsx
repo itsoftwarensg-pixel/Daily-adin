@@ -8,6 +8,15 @@ import { notFound } from "next/navigation";
 import { BreadcrumbSchema } from "@/lib/components/seo/schemas";
 import { SITE_CONFIG } from "@/lib/config/site-config";
 
+async function getCountryCategory() {
+  // Previously looked up only the public slug.
+  const category = await getCategoryBySlugAction(COUNTRY_PAGE.slug, "position_contents");
+  if (category && !Array.isArray(category)) return category;
+
+  const legacyCategory = await getCategoryBySlugAction("cuntry", "position_contents");
+  return legacyCategory && !Array.isArray(legacyCategory) ? legacyCategory : null;
+}
+
 // Generate dynamic metadata
 export async function generateMetadata() {
   // return {
@@ -16,9 +25,7 @@ export async function generateMetadata() {
   //   description: "দৈনিক এদিন — বাংলাদেশের বিশ্বস্ত অনলাইন সংবাদ পোর্টাল। জাতীয়, রাজনীতি, আন্তর্জাতিক, ব্যবসা, স্বাস্থ্য, খেলাধুলা ও বিনোদনের সর্বশেষ সংবাদ পড়ুন।",
   // };
 
-  const category_slug = COUNTRY_PAGE.slug;
-
-  const category = await getCategoryBySlugAction(category_slug, "position_contents");
+  const category = await getCountryCategory();
 
   if (!category) {
     return { title: "Not Found | দৈনিক এদিন" };
@@ -59,7 +66,7 @@ const Page = async () => {
 
   // Fetch category details with position_contents and all divisions in parallel
   const [category, divisions] = await Promise.all([
-    getCategoryBySlugAction(category_slug, "position_contents"),
+    getCountryCategory(),
     getAllDivisionsAction(),
   ]);
 
