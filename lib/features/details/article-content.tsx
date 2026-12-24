@@ -24,9 +24,7 @@ const ArticleContent = memo(({ contentDetails, forwardRef }: Props) => {
           category={contentDetails.category.name}
           categoryUrl={`/${contentDetails.category.alias}`}
         />
-        <div className="mt-2">
-          <DetailsLeftSidebarDetails contentDetails={contentDetails} />
-        </div>
+        {/* Article metadata previously appeared below the desktop sidebar category. */}
       </div>
 
       {/* 2. Main Content Wrapper */}
@@ -50,8 +48,8 @@ const ArticleContent = memo(({ contentDetails, forwardRef }: Props) => {
           {contentDetails.heading}
         </h1>
 
-        {/* Mobile-Only Metadata/Social (Interleaved) */}
-        <div className="xl:hidden block print:block">
+        {/* Previously only mobile rendered the metadata below the headline. */}
+        <div className="mb-3">
           <DetailsLeftSidebarDetails contentDetails={contentDetails} />
         </div>
 
