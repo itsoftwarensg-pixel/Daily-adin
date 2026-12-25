@@ -28,12 +28,13 @@ const ArticleContent = memo(({ contentDetails, forwardRef }: Props) => {
 
       {/* Sub-heading */}
       {contentDetails.sub_heading && (
-        <h4 className="text-xl mb-1 font-medium text-gray-700 leading-9">
+        <h4 className="mb-1 text-base font-medium leading-snug text-gray-700 sm:text-xl sm:leading-9">
           {contentDetails.sub_heading}
         </h4>
       )}
       {/* Headline/Title */}
-      <h1 className="text-2xl lg:text-4xl font-semibold mb-3">
+      {/* Mobile previously inherited the default headline line height. */}
+      <h1 className="mb-3 break-words text-[clamp(1.375rem,5.5vw,1.625rem)] font-semibold leading-[1.4] text-slate-950 sm:text-2xl lg:text-4xl">
         {contentDetails.heading}
       </h1>
 

@@ -7,6 +7,7 @@ import { getBnDateTimeAction, getMenuAction } from "@/app/actions/utils";
 import { AJKER_PATRIKA_PAGE } from "@/lib/config/constant";
 import { ImageWithFallback } from "@/lib/components/image";
 import headerBanner from "@/public/images/header-banner.svg";
+import titanicLogo from "@/public/images/topbar-logo.png";
 import Link from "next/link";
 import { RiNewspaperLine } from "react-icons/ri";
 import { IoMdPaper } from "react-icons/io";
@@ -56,7 +57,7 @@ export default async function ApplicationHeader() {
       <div data-adin-masthead className="w-full bg-white sticky top-0 z-50 lg:top-auto">
 
         <Container>
-          <div className="w-full flex flex-col gap-2 pt-3">
+          <div className="flex w-full flex-col gap-2 pt-2 lg:pt-3">
             <TopBar menus={menus} dateTimeBn={dateTimeBn} />
           </div>
         </Container>
@@ -67,24 +68,38 @@ export default async function ApplicationHeader() {
         </Container>
       </div>
 
-      {/* Mobile sponsor banner */}
-      <div className="relative block overflow-hidden px-4 pt-2 sm:hidden print:hidden">
-
-        <Link
-          href="https://northsouthgroup.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative block overflow-hidden bg-gray-100"
-        >
-          <ImageWithFallback
-            src={headerBanner}
-            width={500}
-            height={150}
-            alt="North South Group"
-            className="mx-auto h-auto w-full max-w-80 object-contain"
-          />
-          <span aria-hidden="true" className="north-south-mobile-shine pointer-events-none absolute inset-y-0 left-1/4 right-0 overflow-hidden" />
-        </Link>
+      {/* The sponsor banner previously disappeared at the small breakpoint. */}
+      <div className="container mx-auto px-4 pt-2 lg:hidden print:hidden">
+        {/* Previously this banner displayed only North South Group. */}
+        <div className="mobile-sponsor-rotation relative grid h-20 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm sm:h-24">
+          <Link
+            href="https://northsouthgroup.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mobile-sponsor-slide relative col-start-1 row-start-1 grid min-h-0 grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-center gap-2 bg-gradient-to-r from-white to-emerald-50 px-2.5 sm:gap-5 sm:px-5 focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-emerald-700"
+          >
+            <div className="relative min-w-0 overflow-hidden">
+              <ImageWithFallback src={headerBanner} width={500} height={150} alt="North South Group" className="mx-auto h-12 w-full max-w-80 object-contain sm:h-16" />
+              <span aria-hidden="true" className="north-south-mobile-shine pointer-events-none absolute inset-0 overflow-hidden" />
+            </div>
+            <div className="min-w-0 border-l border-emerald-200 pl-2 leading-snug text-emerald-950 sm:pl-5">
+              <span className="block text-[13px] font-bold sm:text-base">স্বপ্নের আবাসনের নিরাপদ ঠিকানা</span>
+              <span className="mt-0.5 block text-xs font-semibold text-emerald-800">বিস্তারিত দেখুন <span aria-hidden="true">↗</span></span>
+            </div>
+          </Link>
+          <Link
+            href="https://www.titanicbay.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mobile-sponsor-slide mobile-sponsor-slide-titanic col-start-1 row-start-1 grid min-h-0 grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-center gap-2 bg-gradient-to-r from-white to-teal-50 px-2.5 sm:gap-5 sm:px-5 focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-teal-700"
+          >
+            <ImageWithFallback src={titanicLogo} width={200} height={76} alt="Titanic Bay Hotel & Resort" unoptimized className="mx-auto h-12 w-full max-w-44 object-contain sm:h-16 sm:max-w-52" />
+            <div className="min-w-0 border-l border-teal-200 pl-2 leading-snug text-teal-950 sm:pl-5">
+              <span className="block text-[13px] font-bold sm:text-base">হোটেল ও রিসোর্টে মালিকানার সুযোগ</span>
+              <span className="mt-0.5 block text-xs font-semibold text-teal-800">বিস্তারিত দেখুন <span aria-hidden="true">↗</span></span>
+            </div>
+          </Link>
+        </div>
       </div>
     </>
   );

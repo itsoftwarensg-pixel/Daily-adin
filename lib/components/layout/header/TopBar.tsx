@@ -121,10 +121,11 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
     <div className="w-full bg-white pb-2 md:pb-0 print:border-b-[#d4d4d4] print:border-b print:border-dashed border-b-red-500 border-b-2 md:border-none">
       {/* Previous masthead used a fixed 40px gap from medium screens upward. */}
       {/* Previous columns: Daily Adin, North South, and Titanic Bay, with auto-width outer tracks. */}
-      <div className="z-50 flex items-center justify-between gap-2 md:gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-x-8 lg:gap-y-3 lg:border-t-2 lg:border-red-700 lg:pt-3 print:!flex print:justify-center">
+      {/* Mobile and tablet previously squeezed all items into a flex row. */}
+      <div className="z-50 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 lg:gap-x-8 lg:gap-y-3 lg:border-t-2 lg:border-red-700 lg:pt-3 print:!flex print:justify-center">
         <Link
           href={"/"}
-          className="relative w-28 shrink-0 overflow-hidden sm:w-40 md:w-44 lg:col-start-2 lg:row-start-1 lg:w-52 xl:h-[170px] xl:w-[360px]"
+          className="relative col-start-2 row-start-1 w-24 shrink-0 overflow-hidden min-[360px]:w-28 sm:w-40 md:w-44 lg:w-52 xl:h-[170px] xl:w-[360px]"
         >
           <ImageWithFallback
             src={logo}
@@ -136,7 +137,7 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
         </Link>
 
         {/* The previous logo wrapper had no explicit minimum width. */}
-        <div className="relative hidden min-w-0 md:block lg:col-start-1 lg:row-start-1 lg:w-full lg:max-w-[350px] lg:justify-self-center print:hidden">
+        <div className="relative hidden min-w-0 lg:block lg:col-start-1 lg:row-start-1 lg:w-full lg:max-w-[350px] lg:justify-self-center print:hidden">
             {/* The desktop banner previously opened in the current tab. */}
             <Link
               href="https://northsouthgroup.com/"
@@ -166,17 +167,13 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
           {/* <p className="text-[18px] text-center font-normal">{todayDate}</p> */}
         </div>
 
-        {/* Titanic Bay previously appeared as a bare image on mobile. */}
-        <Link href="https://www.titanicbay.com/" target="_blank" rel="noopener noreferrer" className="flex min-w-0 items-center rounded-md border border-teal-200 bg-teal-50/40 px-1.5 py-1 hover:border-teal-600 lg:hidden print:hidden" aria-label="Titanic Bay Hotel & Resort">
-          <ImageWithFallback src={topbarLogo} alt="Titanic Bay" width={120} height={50} unoptimized priority className="masthead-titanic-spin h-auto w-[90px] sm:w-[120px] object-contain" />
-          <span className="hidden border-l border-slate-200 pl-2 text-sm font-semibold text-teal-900 sm:block">হোটেল ও রিসোর্ট</span>
-        </Link>
+        {/* Titanic Bay previously sat beside the mobile masthead logo. */}
 
-        <div className="flex shrink-0 items-center gap-0 sm:gap-2 lg:hidden print:hidden">
+        <div className="col-start-3 row-start-1 flex items-center justify-end sm:gap-2 lg:hidden print:hidden">
           <Link
             href="/search"
             aria-label="অনুসন্ধান"
-            className="flex h-10 w-10 items-center justify-center text-black hover:text-red-600"
+            className="flex h-11 w-9 items-center justify-center text-black hover:text-red-600 sm:w-11"
           >
             <FiSearch size={24} />
           </Link>
@@ -184,7 +181,7 @@ const TopBar = ({ dateTimeBn, menus }: Props) => {
             aria-label={mobileMenuOpen ? "মেনু বন্ধ করুন" : "মেনু খুলুন"}
             aria-expanded={mobileMenuOpen}
             aria-controls={mobileMenuOpen ? "mobile-category-menu" : undefined}
-            className="flex h-10 w-10 items-center justify-center"
+            className="flex h-11 w-9 items-center justify-center sm:w-11"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? (

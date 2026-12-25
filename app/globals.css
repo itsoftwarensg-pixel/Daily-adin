@@ -158,3 +158,19 @@ input[type="number"] {
   background-repeat: no-repeat;
   padding-right: 30px;
 }
+.mobile-sponsor-slide {
+  animation: mobile-sponsor-visibility 8s step-end infinite;
+}
+
+.mobile-sponsor-slide-titanic {
+  animation-delay: -4s;
+}
+
+.mobile-sponsor-rotation:focus-within .mobile-sponsor-slide {
+  animation-play-state: paused;
+}
+
+@keyframes mobile-sponsor-visibility {
+  0% { visibility: visible; }
+  50% { visibility: hidden; }
+}

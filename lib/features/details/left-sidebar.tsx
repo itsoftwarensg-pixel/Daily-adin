@@ -52,7 +52,7 @@ export const DetailsLeftSidebarDetails = ({
     contentDetails.share_count ?? 0,
     recordedCount?.id === articleId ? recordedCount.total : 0,
   );
-  const buttonClass = "inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-slate-200 text-slate-900 transition-colors hover:bg-slate-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-700";
+  const buttonClass = "inline-flex size-11 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-900 transition-colors hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-700 sm:size-9 sm:bg-slate-200 sm:hover:bg-slate-300";
 
   // The previous layout offered separate copy, X and print controls.
   const recordShare = async () => {
@@ -90,9 +90,9 @@ export const DetailsLeftSidebarDetails = ({
 
   return (
     // Previously the metadata row used a blue-gray background.
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-2 py-1.5 print:px-0">
-      <div className="min-w-0 text-base leading-relaxed">
-        <div className="text-slate-950">
+    <div className="flex flex-col items-start gap-2 border-y border-slate-200 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-4 sm:border-0 sm:px-2 sm:py-1.5 print:px-0">
+      <div className="min-w-0 text-sm leading-relaxed sm:text-base">
+        <div className="font-semibold text-slate-950 sm:font-normal">
           {writer?.custom_writer || (writer?.name && /^(?:\/(?!\/)|https?:\/\/)/i.test(writerUrl) ? (
             <Link href={writerUrl} className="hover:text-blue-700">
               {writer.name}
@@ -104,7 +104,7 @@ export const DetailsLeftSidebarDetails = ({
         </p>
       </div>
 
-      <div className="ml-auto flex items-center gap-2 print:hidden">
+      <div className="flex max-w-full flex-wrap items-center gap-2 sm:ml-auto print:hidden">
         {Number.isFinite(shareCount) && shareCount > 0 && (
           <span className="text-center leading-none text-slate-700">
             <span className="block">{shareCount.toLocaleString("en-US")}</span>
