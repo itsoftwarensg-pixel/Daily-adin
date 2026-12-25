@@ -5,7 +5,7 @@ import { ContentDetailsType } from "@/lib/types/details.page";
 import Link from "@/lib/components/common/site-link";
 import { FcGoogle } from "react-icons/fc";
 import { GrFacebookOption } from "react-icons/gr";
-import { IoIosArrowForward, IoIosShareAlt } from "react-icons/io";
+import { IoIosShareAlt } from "react-icons/io";
 
 import { RiWhatsappLine } from "react-icons/ri";
 
@@ -27,10 +27,10 @@ export const DetailsLeftSidebarCategory = ({
 }) => (
   <Link
     href={categoryUrl}
-    className="text-xl border-l-4 border-red-500 text-red-500 font-bold inline-flex gap-2 items-center mb-4 print:border-none print:text-gray-800 print:font-normal print:gap-0"
+    // Previously the category used a left rule and arrow in the side column.
+    className="mb-2 inline-flex border-b border-red-200 pb-1 text-sm font-semibold leading-snug text-red-800 hover:border-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-700 print:border-none print:font-normal print:text-gray-800"
   >
-    <span className="pl-4 print:pl-0">{category}</span>
-    <IoIosArrowForward className="print:hidden" />
+    {category}
   </Link>
 );
 
@@ -89,7 +89,8 @@ export const DetailsLeftSidebarDetails = ({
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-[#edf2f4] px-2 py-1.5 print:bg-transparent print:px-0">
+    // Previously the metadata row used a blue-gray background.
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-2 py-1.5 print:px-0">
       <div className="min-w-0 text-base leading-relaxed">
         <div className="text-slate-950">
           {writer?.custom_writer || (writer?.name && /^(?:\/(?!\/)|https?:\/\/)/i.test(writerUrl) ? (
